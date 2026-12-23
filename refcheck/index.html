@@ -25,7 +25,7 @@
   <div class="wrap title">
     <h1>RefCheck</h1>
     <p class="lead">Upload a paper and RefCheck looks up every reference in Crossref, OpenAlex and Retraction Watch. It then shows an editor which ones have been retracted, can't be found, or point to the wrong work.</p>
-    <div class="actions"><a class="btn" href="sample-report.html">Read a sample report</a><a href="https://www.linkedin.com/in/sarala-wimalaratne-54622920/">Ask me for a demo</a><a href="https://github.com/sarala/refcheck">Code on GitHub</a></div>
+    <div class="actions"><a class="btn" href="sample-report.html">Read a sample report</a><a href="#demo">Ask me for a demo</a><a href="https://github.com/sarala/refcheck">Code on GitHub</a></div>
   </div>
 </header>
 <main id="main">
@@ -70,13 +70,21 @@
       <p class="small muted" style="margin:8px 0 0">The datasets, run summaries and method are in the <a href="https://github.com/sarala/refcheck/tree/main/eval">evaluation folder on GitHub</a>.</p>
     </div>
   </section>
+  <section id="demo">
+    <div class="wrap split">
+      <h2>Why ask for a demo?</h2>
+      <div>
+        <p>Open tools are free to use, but the platforms they run on aren't. I switch RefCheck on when someone wants to try it, so it can stay free for everyone.</p>
+        <div class="actions"><a class="btn" href="https://www.linkedin.com/in/sarala-wimalaratne-54622920/">Message me on LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
   <section>
     <div class="wrap split">
       <h2>What's behind it</h2>
       <div>
         <p>RefCheck is a Python service built with FastAPI, Postgres, Redis, GROBID and DSPy. It runs on Google Cloud Run, shuts down when nobody is using it, and has a monthly spending cap. Claude Code wrote the code. I set the direction and the constraints, and labelled the test passages by hand. Each design decision is written up in the repository.</p>
         <ul class="plain">
-          <li>The live demo is usually switched off to keep hosting free. To try it, <a href="https://www.linkedin.com/in/sarala-wimalaratne-54622920/">message me on LinkedIn</a> and I'll turn it on for you.</li>
           <li>RefCheck only knows what its sources know. Reports, web pages and many books aren't indexed, so "not found" doesn't mean "invented".</li>
           <li>The demo is for open access papers only. Please don't upload unpublished manuscripts.</li>
         </ul>
