@@ -73,7 +73,8 @@ section:has(+ section) { padding-bottom: 0; }
 .band .btn:hover { background: #dbe5ee; }
 
 /* RefCheck page */
-.demo { display: block; width: 100%; height: auto; margin: 28px 0 14px; border-radius: 4px; background: var(--band); }
+.demo { display: block; width: 100%; height: auto; margin: 0 0 12px; border-radius: 4px; background: var(--band); }
+.demo-note { margin: 14px 0 0; }
 .title { padding-top: 56px; padding-bottom: 60px; }
 .title h1 { margin-bottom: 18px; }
 .title .lead { font-size: 22px; line-height: 1.42; max-width: 60ch; }
