@@ -15,32 +15,35 @@ RefCheck reads the PDF and finds its reference list. This part is sped up. A tes
 00:25.367 --> 00:30.115
 It looks up every reference in Crossref, OpenAlex and Retraction Watch.
 
-00:30.700 --> 00:34.740
+00:30.700 --> 00:36.881
+If a DOI isn't in Crossref or OpenAlex, it asks doi.org whether it exists.
+
+00:37.467 --> 00:41.507
 Then an AI model reads how retracted papers are cited.
 
-00:35.333 --> 00:41.652
+00:42.100 --> 00:48.419
 The report starts with a summary. Here, thirty-two of the forty references it read were matched to one work.
 
-00:42.633 --> 00:50.041
+00:49.400 --> 00:56.807
 Reference fourteen is a retracted paper. It was retracted in 2010, twelve years before this paper came out.
 
-00:50.633 --> 00:55.119
+00:57.400 --> 01:01.886
 Each flag links to its evidence. Here, that's the retraction notice.
 
-00:55.733 --> 01:05.534
+01:02.500 --> 01:12.300
 The AI review reads the sentence that cites it. This paper studies retracted articles, and the AI saw that the authors were discussing the retraction.
 
-01:06.133 --> 01:12.537
+01:12.900 --> 01:19.304
 So it lowered the flag from High to Review. It can't remove a flag, because a person makes the final call.
 
-01:13.133 --> 01:17.932
+01:19.900 --> 01:24.699
 Reference sixteen has the wrong DOI. The link leads to a different work.
 
-01:18.533 --> 01:24.966
+01:25.300 --> 01:31.732
 Reference twenty-two wasn't found. It could be invented, or it could just be missing from these databases.
 
-01:25.567 --> 01:30.050
+01:32.333 --> 01:36.816
 At the end, every reference is listed, with its match if RefCheck found one.
 
-01:30.633 --> 01:35.074
+01:37.400 --> 01:41.841
 You can read this sample report, and the source code, at the links on screen.
