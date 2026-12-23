@@ -74,7 +74,7 @@
       <h2>How well it works</h2>
       <ul class="results">
         <li><strong>98.8% of matches correct</strong><p>1,685 of the 1,706 matches it made were right, across 47 open access papers. It found 95.9% of the 1,757 references that have a known DOI. This is the development set, which was also used for tuning.</p></li>
-        <li><strong>80 of 80 planted errors</strong><p>30 retracted papers, 30 invented references and 20 wrong DOIs were added to real reference lists kept aside for testing. RefCheck flagged every one.</p></li>
+        <li><strong>157 of 160 planted errors</strong><p>Known errors were added to real reference lists. RefCheck caught 59 of 60 retracted papers, 58 of 60 invented references and all 40 wrong DOIs. It marked the three it missed as uncertain matches. Half of these lists were used during development.</p></li>
         <li><strong>52 of 54 passages</strong><p>I labelled passages by hand for whether the authors show they know the cited paper has a problem. On the test set, the AI review agreed with me on 52 of 54. Both misses were cautious ones that left the flag's severity unchanged.</p></li>
         <li><strong>One idea that didn't work</strong><p>Automatic prompt tuning raised the score on the development set from 42 to 46 out of 47, then lowered it on the test set from 52 to 50 out of 54. The original prompt stayed.</p></li>
       </ul>

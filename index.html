@@ -40,9 +40,16 @@
     <div class="wrap project">
       <div>
         <h2>RefCheck</h2>
-        <p>Papers keep citing work long after it has been retracted, and reference lists can hide wrong or invented sources. RefCheck reads a paper's PDF, looks up each reference in open scholarly databases, and gives an editor a short list of the ones worth checking, with the evidence for each.</p>
-        <p>In tests on reference lists with planted problems, it found all 30 retracted papers, all 30 invented references and all 20 wrong DOIs.</p>
-        <div class="actions"><a class="btn" href="refcheck/index.html">How it works and how well</a><a href="refcheck/index.html#video">Watch the video</a><a href="refcheck/sample-report.html">Read a sample report</a><a href="refcheck/index.html#demo">Ask me for a demo</a></div>
+        <p class="tagline">Finds the references in a paper that need a second look.</p>
+        <p>Give it a paper's PDF and it looks up every reference in open scholarly databases. You get a short list of the ones to check, with the evidence for each.</p>
+        <dl class="stats">
+          <div><dt>retracted papers caught</dt><dd>59 <span>of 60</span></dd></div>
+          <div><dt>invented references caught</dt><dd>58 <span>of 60</span></dd></div>
+          <div><dt>wrong DOIs caught</dt><dd>40 <span>of 40</span></dd></div>
+        </dl>
+        <p class="small muted">Tested by adding known errors to real reference lists.</p>
+        <div class="actions"><a class="btn" href="refcheck/index.html#video">Watch the video</a><a href="refcheck/index.html">How it works</a><a href="refcheck/sample-report.html">Sample report</a></div>
+        <p class="ask small muted">Want to try it on a paper? <a href="refcheck/index.html#demo">Ask me for a demo</a></p>
       </div>
     <figure class="sheet">
       <h3>References</h3>
@@ -52,7 +59,7 @@
         <li>Wang K, Shen Z, Huang C, et al. Microsoft academic graph: When experts are not enough. 2020.</li>
         <li class="warn">Pentz E. CrossRef: a collaborative linking network. 2001.<span class="note">The DOI given here belongs to a different article</span></li>
       </ol>
-      <figcaption>What RefCheck found in the reference list of <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> (Heibi and Peroni, CC BY). References shortened. The authors study retracted articles, so they cite this one on purpose.</figcaption>
+      <figcaption>From <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> (Heibi and Peroni, CC BY), shortened. Its authors study retracted articles, so they cite this one on purpose.</figcaption>
     </figure>
     </div>
   </section>
