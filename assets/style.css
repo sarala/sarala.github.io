@@ -73,8 +73,7 @@ section:has(+ section) { padding-bottom: 0; }
 .band .btn:hover { background: #dbe5ee; }
 
 /* RefCheck page */
-.demo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 28px; align-items: start; }
-.demo video { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--band); }
+.demo video { display: block; width: 100%; height: auto; margin-bottom: 16px; border-radius: 4px; background: var(--band); }
 .demo p { margin-bottom: .6em; }
 .title { padding-top: 56px; padding-bottom: 60px; }
 .title h1 { margin-bottom: 18px; }
@@ -97,10 +96,6 @@ dl.flag .sev { color: var(--review); font-weight: 600; }
 footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; color: var(--muted); font-size: 16px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; }
 
-@media (max-width: 1060px) {
-  .demo { grid-template-columns: minmax(0, 1fr); }
-  .demo video { max-width: 340px; }
-}
 @media (max-width: 900px) {
   .project, .about { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -108,7 +103,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 700px) {
   body { font-size: 17px; }
   .split, .results li { grid-template-columns: minmax(0, 1fr); }
-  .demo video { max-width: none; }
   .sheet { padding: 20px 18px 16px; }
   section { padding: 44px 0; } section + section::before { margin-bottom: 44px; }
   section:has(+ section) { padding-bottom: 0; }
