@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefCheck report: A protocol to gather, characterize and analyze incoming citations of retracted articles</title>
+<style>
+  @font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url("../assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap; src: url("../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --band: #14304a; --on-band: #c9d6e2; --ink: #17212b; --muted: #55626f; --rule: #d9dfe5; --tint: #f4f6f8;
+    --link: #1f5f99; --link-dark: #174a78;
+    --high: #b3261e; --high-tint: #fcf1f0; --review: #8a5000; --review-tint: #fdf6ea; --info: #55626f;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 var(--sans); }
+  h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem); letter-spacing: -.01em; }
+  h2 { font-size: 1.55rem; }
+  h3 { font-size: 1.06rem; font-weight: 600; margin: 0; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--link); text-underline-offset: .15em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--link-dark); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #6aa5da; outline-offset: 2px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .band { background: var(--band); color: #fff; }
+  .band .lede { color: var(--on-band); font-size: 1.15rem; max-width: 36em; margin: .9rem 0 0; }
+  .band a { color: #fff; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5rem; padding-top: 14px; padding-bottom: 14px; }
+  .brand { font: 600 1.35rem/1.6 var(--serif); color: #fff; }
+  a.brand { text-decoration: none; }
+  .top nav { display: flex; gap: 1.4rem; }
+  .top nav a { text-decoration: none; padding: .4rem 0; }
+  .top nav a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+  .button { display: inline-block; font: 600 1.06rem/1.3 var(--sans); color: #fff; background: var(--link); border: 0; border-radius: 4px; padding: .75rem 1.4rem; cursor: pointer; text-decoration: none; }
+  .button:hover { background: var(--link-dark); color: #fff; }
+  .site-foot { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+  .site-foot p { max-width: 46em; }
+  .site-foot p:last-child { margin: 0; }  .title { padding-top: 1.5rem; padding-bottom: 2.25rem; }
+  .title h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem); max-width: 26em; }
+  .title p { color: var(--on-band); margin: .7rem 0 0; }
+  .title .authors { font-size: 1.1rem; }
+  section { padding-top: 2.5rem; }
+  .counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 .9rem; }
+  .counts div { display: flex; flex-direction: column-reverse; }
+  .counts dd { margin: 0; font: 600 2.4rem/1.1 var(--serif); }
+  .counts dt { display: flex; align-items: center; gap: .45rem; color: var(--muted); }
+  .counts dt::before { content: ""; width: .75rem; height: .75rem; border-radius: 2px; background: var(--c); flex: none; }
+  .counts .all dt::before { display: none; }
+  .m { --c: #1f5f99; } .a { --c: #8db6d9; } .u { --c: #aab5c0; }
+  .bar { display: flex; gap: 2px; height: 12px; }
+  .bar span { background: var(--c); }
+  .note { color: var(--muted); margin: 1.1rem 0 0; max-width: 48em; }
+  .tally { margin: .4rem 0 1.2rem; }
+  .tally b { font-weight: 600; }
+  b.high { color: var(--high); } b.review { color: var(--review); } b.info { color: var(--info); }
+  .flag { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .4rem 2rem; border-top: 1px solid var(--rule); padding: 1.25rem 0; break-inside: avoid; }
+  .note + .flag { margin-top: 1.5rem; }
+  .flag.high { border-top: 2px solid var(--high); }
+  .side { font-size: .95rem; color: var(--muted); }
+  .side b { display: block; font-size: 1.06rem; }
+  .flag h3 { font-size: 1.15rem; line-height: 1.35; }
+  .flag blockquote { margin: .6rem 0; font: 1rem/1.45 var(--serif); }
+  .flag p { margin: .5rem 0 0; max-width: 46em; }
+  .flag ul { margin: .6rem 0 0; padding-left: 1.1rem; }
+  .flag li { margin: .15rem 0; }
+  .flag, td { overflow-wrap: anywhere; }
+  .explain { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .98rem; }
+  th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--ink); padding: .5rem .7rem; }
+  td { vertical-align: top; border-bottom: 1px solid var(--rule); padding: .6rem .7rem; }
+  td:first-child, th:first-child { width: 3rem; color: var(--muted); }
+  th:nth-child(3) { width: 8.5rem; } th:nth-child(4) { width: 15rem; } th:nth-child(5) { width: 11rem; }
+  tr.high td { background: var(--high-tint); } tr.review td { background: var(--review-tint); }
+  .run { font-size: .95rem; }
+  @media (max-width: 760px) {
+    .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flag { grid-template-columns: minmax(0, 1fr); }
+    .side b { display: inline; margin-right: .4rem; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: .7rem 0; }
+    tr.high { background: var(--high-tint); } tr.review { background: var(--review-tint); }
+    td { border: 0; padding: .1rem .4rem; grid-column: 2; }
+    td:first-child { grid-column: 1; width: auto; }
+    td:empty { display: none; }
+  }
+  @media print {
+    body { font-size: 10.5pt; }
+    .band, .band a, .title p { background: none; color: #000; }
+    .top nav { display: none; }
+    .bar, tr, .counts dt::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap top">
+  <span class="brand"><a href="index.html" style="color:inherit;text-decoration:none">RefCheck</a> <a href="index.html" style="color:inherit;font:400 1rem var(--sans, sans-serif);margin-left:1rem">Back to the project page</a></span>
+</div><div class="wrap title">
+  <h1>A protocol to gather, characterize and analyze incoming citations of retracted articles</h1>
+  <p class="authors"><a href="https://openalex.org/A5006728922">Ivan Heibi</a>, <a href="https://openalex.org/A5031461768">Silvio Peroni</a></p>
+  <p>
+Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/journal.pone.0270872">10.1371/journal.pone.0270872</a> ·     Checked 2026-12-23 15:25 UTC
+  </p>
+</div>
+</header>
+<main class="wrap">
+<section>
+<h2>Summary</h2>
+<dl class="counts">
+  <div class="all"><dt>references</dt><dd>40</dd></div>
+  <div class="m"><dt>matched</dt><dd>31</dd></div>
+  <div class="a"><dt>ambiguous</dt><dd>4</dd></div>
+  <div class="u"><dt>unresolved</dt><dd>5</dd></div>
+</dl>
+<div class="bar" aria-hidden="true">
+  <span class="m" style="flex: 31"></span>
+  <span class="a" style="flex: 4"></span>
+  <span class="u" style="flex: 5"></span>
+</div>
+<p class="note">Matched references were found in Crossref or OpenAlex. Ambiguous ones have several possible matches, and unresolved ones have no close match.</p>
+</section>
+
+<section>
+<h2>Flags</h2>
+<p class="tally"><b class="high">1 high</b> · <b class="review">2 review</b> · <b class="info">9 info</b></p>
+<p class="note">Flags are prompts for an editor's judgement, not findings of misconduct. Citing a retracted paper is often legitimate, for example to discuss the retraction.</p>
+<article class="flag high" id="flag-1">
+  <div class="side"><b class="high">High</b>
+    C1 retracted reference<br>
+    Confidence 0.97</div>
+  <div>
+    <h3>Reference 14 cites a retracted work (retraction dated 2010-02-06).</h3>
+<blockquote><a href="#ref-14">[14]</a> Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</blockquote>    <p class="explain">Reported by: OpenAlex, Retraction Watch. Earliest notice 2010-02-06. Manuscript published 2022-07-19; the notice came before it. Reference resolution confidence 0.97.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1016/s0140-6736(97)11096-0" rel="noopener noreferrer">Cited work: doi:10.1016/s0140-6736(97)11096-0</a></li>
+      <li><a href="https://openalex.org/W2117847125" rel="noopener noreferrer">Cited work in OpenAlex: W2117847125</a></li>
+      <li><a href="https://doi.org/10.1016/s0140-6736(10)60175-4" rel="noopener noreferrer">Retraction notice, 2010-02-06: doi:10.1016/s0140-6736(10)60175-4</a></li>
+      <li>Retraction Watch record 4036: Falsification/Fabrication of Data; Investigation by Company/Institution; Investigation by Third Party</li>
+      <li><a href="https://api.crossref.org/works/10.1016/s0140-6736(97)11096-0" rel="noopener noreferrer">Crossref record (updated-by)</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag review" id="flag-2">
+  <div class="side"><b class="review">Review</b>
+    C2 DOI mismatch<br>
+    Confidence 0.90</div>
+  <div>
+    <h3>Reference 16 gives DOI 10.1162/qss_a_00022, which points to a different work.</h3>
+<blockquote><a href="#ref-16">[16]</a> Pentz E. CrossRef: a collaborative linking network. Issues in science and technology librarianship. 2001; 10:F4CR5RBK. https://doi.org/10.1162/qss_a_00022</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.1982); search: 5 crossref + 5 openalex -&gt; 9 candidates; decision: matched doi:10.29173/istl1834 (score 0.9037).</p>
+    <ul>
+      <li><a href="https://doi.org/10.1162/qss_a_00022" rel="noopener noreferrer">Cited DOI: 10.1162/qss_a_00022</a></li>
+      <li><a href="https://doi.org/10.1162/qss_a_00022" rel="noopener noreferrer">DOI record: doi:10.1162/qss_a_00022</a></li>
+      <li><a href="https://doi.org/10.29173/istl1834" rel="noopener noreferrer">Matched by search: doi:10.29173/istl1834</a></li>
+      <li><a href="https://openalex.org/W1517674338" rel="noopener noreferrer">Matched by search in OpenAlex: W1517674338</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag review" id="flag-3">
+  <div class="side"><b class="review">Review</b>
+    C2 unresolved reference<br>
+    Confidence 0.46</div>
+  <div>
+    <h3>Reference 22 was not found in Crossref or OpenAlex.</h3>
+<blockquote><a href="#ref-22">[22]</a> Ramos J. Using tf-idf to determine word relevance in document queries. In Proceedings of the first instructional conference on machine learning 2003 Dec 3 (Vol. 242, No. 1, pp. 29-48).</blockquote>    <p class="explain">No candidate reached the match floor (best score 0.54). The reference may be fabricated, garbled, or a source these indexes do not cover (report, web page, book).</p>
+    <ul>
+      <li>Closest candidate (score 0.54): Determine Word Relevance in Document Queries Using TF-IDF, 2015</li>
+      <li>Closest candidate (score 0.45): Comparative Analysis of IDF Methods to Determine Word Relevance in Web Document, 2014</li>
+      <li><a href="https://doi.org/10.5120/ijca2018917395" rel="noopener noreferrer">Closest candidate (score 0.37): Text Mining: Use of TF-IDF to Examine the Relevance of Words to Documents, 2018</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-4">
+  <div class="side"><b class="info">Info</b>
+    C1 corrected reference<br>
+    Confidence 0.88</div>
+  <div>
+    <h3>Reference 40 cites a work that has a published correction (correction dated 2024-12-20).</h3>
+<blockquote><a href="#ref-40">[40]</a> Van der Vet PE, Nijveen H. Propagation of errors in citation networks: a study involving the entire cita- tion network of a widely cited paper published in, and later retracted from, the journal Nature. Res Integr Peer Rev. 2016 Dec; 1(1):3. https://doi.org/10.1186/s41073-016-0008-5 PMID: 29451542</blockquote>    <p class="explain">Reported by: publisher (Crossref). Earliest notice 2024-12-20. Manuscript published 2022-07-19; the notice came after it. Reference resolution confidence 0.98.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1186/s41073-016-0008-5" rel="noopener noreferrer">Cited work: doi:10.1186/s41073-016-0008-5</a></li>
+      <li><a href="https://openalex.org/W2343758449" rel="noopener noreferrer">Cited work in OpenAlex: W2343758449</a></li>
+      <li><a href="https://doi.org/10.1186/s41073-024-00156-6" rel="noopener noreferrer">Correction notice, 2024-12-20: doi:10.1186/s41073-024-00156-6</a></li>
+      <li><a href="https://api.crossref.org/works/10.1186/s41073-016-0008-5" rel="noopener noreferrer">Crossref record (updated-by)</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-5">
+  <div class="side"><b class="info">Info</b>
+    C2 unresolved reference<br>
+    Confidence 0.30</div>
+  <div>
+    <h3>Reference 23 was not found in Crossref or OpenAlex.</h3>
+<blockquote><a href="#ref-23">[23]</a> Brownlee J. A Gentle Introduction to the Bag-of-Words Model. 2017 Oct 09. Available from: https:// machinelearningmastery.com/gentle-introduction-bag-words-model/</blockquote>    <p class="explain">No candidate reached the match floor (best score 0.40). The reference may be fabricated, garbled, or a source these indexes do not cover (report, web page, book).</p>
+    <ul>
+      <li><a href="https://doi.org/10.7763/ijmlc.2015.v5.509" rel="noopener noreferrer">Closest candidate (score 0.40): Pedestrian Density Estimation by a Weighted Bag of Visual Words Model, 2015</a></li>
+      <li><a href="https://doi.org/10.7249/wra1719-1" rel="noopener noreferrer">Closest candidate (score 0.39): Bag-of-Words Algorithms Can Supplement Transformer Sequence Classification &amp; Improve Model Interpretability, 2022</a></li>
+      <li><a href="https://doi.org/10.1561/2200000101" rel="noopener noreferrer">Closest candidate (score 0.38): Conformal Prediction: A Gentle Introduction, 2023</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-6">
+  <div class="side"><b class="info">Info</b>
+    C2 unresolved reference<br>
+    Confidence 0.30</div>
+  <div>
+    <h3>Reference 24 was not found in Crossref or OpenAlex.</h3>
+<blockquote><a href="#ref-24">[24]</a> Bengfort B, Bilbro R, Ojeda T. Applied text analysis with Python: enabling language-aware data prod- ucts with machine learning. First edition. Sebastopol, CA: O&#39;Reilly Media, Inc; 2018. 310 p.</blockquote>    <p class="explain">No candidate reached the match floor (best score 0.46). The reference may be fabricated, garbled, or a source these indexes do not cover (report, web page, book).</p>
+    <ul>
+      <li><a href="https://doi.org/10.1007/978-1-4842-3733-5_5" rel="noopener noreferrer">Closest candidate (score 0.46): Text Generation, Machine Translation, and Other Recurrent Language Modeling Tasks, 2018</a></li>
+      <li><a href="https://doi.org/10.1007/978-1-4842-3733-5_3" rel="noopener noreferrer">Closest candidate (score 0.43): Working with Raw Text, 2018</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.22256903" rel="noopener noreferrer">Closest candidate (score 0.41): Machine Learning Using Python, 2025</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-7">
+  <div class="side"><b class="info">Info</b>
+    C2 incomplete reference<br>
+    Confidence 0.40</div>
+  <div>
+    <h3>Reference 26 could not be confirmed: its DOI points to &#34;Comparing Different Term Weighting Schemas for Topic Modeling&#34;, but the reference has no matching title.</h3>
+<blockquote><a href="#ref-26">[26]</a> Timisoara, Romania: IEEE; 2016 [cited 2020 Jul 21]. p. 307-10. https://doi.org/ 10.1109/SYNASC.2016.055</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.3714); search: 5 crossref + 0 openalex -&gt; 5 candidates; decision: unresolved, top score 0.3714 below floor 0.55.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1109/synasc.2016.055" rel="noopener noreferrer">Cited DOI: 10.1109/synasc.2016.055</a></li>
+      <li><a href="https://doi.org/10.1109/synasc.2016.055" rel="noopener noreferrer">DOI record: doi:10.1109/synasc.2016.055</a></li>
+      <li><a href="https://doi.org/10.14510/40ara2016.4017" rel="noopener noreferrer">Closest candidate (score 0.36): Traian Vuia’s contribution to the development of propulsive power, 2016</a></li>
+      <li><a href="https://doi.org/10.37897/rjp.2016.1.12" rel="noopener noreferrer">Closest candidate (score 0.32): CROUZON SYNDROME – CLINICAL-EVOLUTIVE PARTICULARITIES. CASE REPORT, 2016</a></li>
+      <li><a href="https://doi.org/10.37897/rmj.2016.1.7" rel="noopener noreferrer">Closest candidate (score 0.31): EVALUATION OF LIFE QUALITY IN PATIENTS WITH HAEMOPHILIA, 2016</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-8">
+  <div class="side"><b class="info">Info</b>
+    C2 incomplete reference<br>
+    Confidence 0.40</div>
+  <div>
+    <h3>Reference 30 could not be confirmed: its DOI points to &#34;On Finding the Natural Number of Topics with Latent Dirichlet Allocation: Some Observations&#34;, but the reference has no matching title.</h3>
+<blockquote><a href="#ref-30">[30]</a> Berlin, Heidelberg: Springer Berlin Heidelberg; 2010 [cited 2021 Jan 12]. p. 391-402. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Mat- tern F, Mitchell JC, et al., editors. Lecture Notes in Computer Science; vol. 6118). https://doi.org/10. 1007/978-3-642-13657-3_43</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.4119); search: 5 crossref + 5 openalex -&gt; 10 candidates; decision: ambiguous, top score 0.6942 below accept 0.82.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1007/978-3-642-13657-3_43" rel="noopener noreferrer">Cited DOI: 10.1007/978-3-642-13657-3_43</a></li>
+      <li><a href="https://doi.org/10.1007/978-3-642-13657-3_43" rel="noopener noreferrer">DOI record: doi:10.1007/978-3-642-13657-3_43</a></li>
+      <li><a href="https://doi.org/10.1108/ir.1999.04926fae.001" rel="noopener noreferrer">Closest candidate (score 0.69): Lecture Notes in Computer Science 1205, 1999</a></li>
+      <li>Closest candidate (score 0.63): Lecture note in Computer Science, 2012</li>
+      <li>Closest candidate (score 0.56): Lecture Notes in Computer Science (LNCS) 9394, 2015</li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-9">
+  <div class="side"><b class="info">Info</b>
+    C2 ambiguous reference<br>
+    Confidence 0.50</div>
+  <div>
+    <h3>Reference 34 could not be matched to a single work.</h3>
+<blockquote><a href="#ref-34">[34]</a> Chuang J, Manning CD, Heer J. Termite: visualization techniques for assessing textual topic models. In: Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &#39;12 [Inter- net].</blockquote>    <p class="explain">decision: ambiguous, top score 0.571 below accept 0.82.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1609/aaai.v29i1.9268" rel="noopener noreferrer">Closest candidate (score 0.57): Visualization Techniques for Topic Model Checking, 2015</a></li>
+      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">Closest candidate (score 0.49): Termite, 2012</a></li>
+      <li><a href="https://doi.org/10.1145/2909132.2909252" rel="noopener noreferrer">Closest candidate (score 0.48): Assessing Topic Representations for Gist-Forming, 2016</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-10">
+  <div class="side"><b class="info">Info</b>
+    C2 incomplete reference<br>
+    Confidence 0.40</div>
+  <div>
+    <h3>Reference 35 could not be confirmed: its DOI points to &#34;Termite&#34;, but the reference has no matching title.</h3>
+<blockquote><a href="#ref-35">[35]</a> Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.2391); search: crossref failed; search: 0 crossref + 0 openalex -&gt; 0 candidates; decision: unresolved, top score 0.2391 below floor 0.55.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">Cited DOI: 10.1145/2254556.2254572</a></li>
+      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">DOI record: doi:10.1145/2254556.2254572</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-11">
+  <div class="side"><b class="info">Info</b>
+    C2 ambiguous reference<br>
+    Confidence 0.50</div>
+  <div>
+    <h3>Reference 36 could not be matched to a single work.</h3>
+<blockquote><a href="#ref-36">[36]</a> Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</blockquote>    <p class="explain">decision: ambiguous, top score 0.794 below accept 0.82.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1007/s11192-021-04097-5" rel="noopener noreferrer">Closest candidate (score 0.79): A qualitative and quantitative analysis of open citations to retracted articles: the Wakefield 1998 et al.&#39;s case, 2021</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.4024337" rel="noopener noreferrer">Closest candidate (score 0.75): Methodology data of &#34;A qualitative and quantitative citation analysis toward retracted articles: a case of study&#34;, 2020</a></li>
+      <li><a href="https://doi.org/10.1162/qss_a_00222" rel="noopener noreferrer">Closest candidate (score 0.72): A quantitative and qualitative open citation analysis of retracted articles in the humanities, 2022</a></li>
+    </ul>
+  </div>
+</article>
+<article class="flag info" id="flag-12">
+  <div class="side"><b class="info">Info</b>
+    C2 ambiguous reference<br>
+    Confidence 0.50</div>
+  <div>
+    <h3>Reference 37 could not be matched to a single work.</h3>
+<blockquote><a href="#ref-37">[37]</a> Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</blockquote>    <p class="explain">decision: ambiguous, top score 0.7022 below accept 0.82.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1007/978-3-642-41242-4_30" rel="noopener noreferrer">Closest candidate (score 0.70): Identifying Functions of Citations with CiTalO, 2013</a></li>
+      <li><a href="https://doi.org/10.1007/978-3-642-41242-4_6" rel="noopener noreferrer">Closest candidate (score 0.68): Characterising Citations in Scholarly Documents: The CiTalO Framework, 2013</a></li>
+      <li><a href="https://doi.org/10.1007/978-3-319-03524-6_29" rel="noopener noreferrer">Closest candidate (score 0.59): Semantic Annotation of Scholarly Documents and Citations, 2013</a></li>
+    </ul>
+  </div>
+</article>
+</section>
+
+<section>
+<h2>References</h2>
+<table>
+  <thead><tr><th>#</th><th>Reference</th><th>Status</th><th>Match</th><th>Flags</th></tr></thead>
+  <tbody>
+  <tr id="ref-1">
+    <td>1</td>
+    <td>Teixeira da Silva JA, Dobra ´nszki J. Highly cited retracted papers. Scientometrics. 2017 Mar; 110 (3):1653-61. https://doi.org/10.1007/s11192-016-2227-4</td>
+    <td>Matched (0.99)</td>
+    <td><a href="https://doi.org/10.1007/s11192-016-2227-4">10.1007/s11192-016-2227-4</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-2">
+    <td>2</td>
+    <td>Barbour V, Kleinert S, Wager E, Yentis S. Guidelines for retracting articles. Committee on Publication Ethics; 2009 Sep. https://doi.org/10.24318/cope.2019.1.4</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.24318/cope.2019.1.4">10.24318/cope.2019.1.4</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-3">
+    <td>3</td>
+    <td>Budd JM, Sievert M, Schultz TR. Phenomena of Retraction: Reasons for Retraction and Citations to the Publications. JAMA. 1998 Jul 15; 280(3):296. https://doi.org/10.1001/jama.280.3.296 PMID: 9676689</td>
+    <td>Matched (0.94)</td>
+    <td><a href="https://doi.org/10.1001/jama.280.3.296">10.1001/jama.280.3.296</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-4">
+    <td>4</td>
+    <td>Lu SF, Jin GZ, Uzzi B, Jones B. The Retraction Penalty: Evidence from the Web of Science. Sci Rep. 2013 Dec; 3(1):3146. https://doi.org/10.1038/srep03146 PMID: 24192909</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1038/srep03146">10.1038/srep03146</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-5">
+    <td>5</td>
+    <td>Azoulay P, Bonatti A, Krieger JL. The career effects of scandal: Evidence from scientific retractions. Res Policy. 2017 Nov; 46(9):1552-69. https://doi.org/10.1016/j.respol.2017.07.003</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1016/j.respol.2017.07.003">10.1016/j.respol.2017.07.003</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-6">
+    <td>6</td>
+    <td>Mongeon P, Larivière V. Costly collaborations: The impact of scientific fraud on co-authors&#39; careers: Costly Collaborations: The Impact of Scientific Fraud on Co-Authors&#39; Careers. J Assoc Inf Sci Technol. 2016 Mar; 67(3):535-42. https://doi.org/10.1002/asi.23421</td>
+    <td>Matched (0.94)</td>
+    <td><a href="https://doi.org/10.1002/asi.23421">10.1002/asi.23421</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-7">
+    <td>7</td>
+    <td>Shuai X, Rollins J, Moulinier I, Custis T, Edmunds M, Schilder F. A Multidimensional Investigation of the Effects of Publication Retraction on Scholarly Impact. J Assoc Inf Sci Technol. 2017 Sep; 68(9):2225- 36. https://doi.org/10.1002/asi.23826</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1002/asi.23826">10.1002/asi.23826</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-8">
+    <td>8</td>
+    <td>Feng L, Yuan J, Yang L. An observation framework for retracted publications in multiple dimensions. Scientometrics. 2020 Nov; 125(2):1445-57. https://doi.org/10.1007/s11192-020-03702-3</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/s11192-020-03702-3">10.1007/s11192-020-03702-3</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-9">
+    <td>9</td>
+    <td>Bolland MJ, Grey A, Avenell A. Citation of retracted publications: A challenging problem. Account Res. 2021 Feb 15;1-8. https://doi.org/10.1080/08989621.2021.1886933 PMID: 33557605</td>
+    <td>Matched (0.97)</td>
+    <td><a href="https://doi.org/10.1080/08989621.2021.1886933">10.1080/08989621.2021.1886933</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-10">
+    <td>10</td>
+    <td>Bar-Ilan J, Halevi G. Post retraction citations in context: a case study. Scientometrics. 2017 Oct; 113 (1):547-65. https://doi.org/10.1007/s11192-017-2242-0 PMID: 29056790</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/s11192-017-2242-0">10.1007/s11192-017-2242-0</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-11">
+    <td>11</td>
+    <td>Jan R, Bano S, Mehraj M, et al. Context Analysis of Top Seven Retracted Articles: Should Retraction Watch Revisit the List? Context [Internet]. 2018; Available from: https://digitalcommons.unl.edu/ libphilprac/2016/</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://openalex.org/W2905019779">W2905019779</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-12">
+    <td>12</td>
+    <td>Chen C, Leydesdorff L. Patterns of connections and movements in dual-map overlays: A new method of publication portfolio analysis. J Assoc Inf Sci Technol. 2014 Feb; 65(2):334-51. https://doi.org/10. 1002/asi.22968</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1002/asi.22968">10.1002/asi.22968</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-13">
+    <td>13</td>
+    <td>Schneider J, Ye D, Hill AM, Whitehorn AS. Continued post-retraction citation of a fraudulent clinical trial report, 11 years after it was retracted for falsifying data. Scientometrics. 2020 Dec; 125(3):2877-913. https://doi.org/10.1007/s11192-020-03631-1</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/s11192-020-03631-1">10.1007/s11192-020-03631-1</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-14" class="high">
+    <td>14</td>
+    <td>Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</td>
+    <td>Matched (0.97)</td>
+    <td><a href="https://doi.org/10.1016/s0140-6736(97)11096-0">10.1016/s0140-6736(97)11096-0</a></td>
+    <td><a href="#flag-1">C1 retracted reference</a></td>
+  </tr>
+  <tr id="ref-15">
+    <td>15</td>
+    <td>Wang K, Shen Z, Huang C, Wu CH, Dong Y, Kanakia A. Microsoft academic graph: When experts are not enough. Quantitative Science Studies. 2020 Feb; 1(1):396-413. https://doi.org/10.1162/qss_a_ 00021</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1162/qss_a_00021">10.1162/qss_a_00021</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-16" class="review">
+    <td>16</td>
+    <td>Pentz E. CrossRef: a collaborative linking network. Issues in science and technology librarianship. 2001; 10:F4CR5RBK. https://doi.org/10.1162/qss_a_00022</td>
+    <td>Matched (0.90)</td>
+    <td><a href="https://doi.org/10.29173/istl1834">10.29173/istl1834</a></td>
+    <td><a href="#flag-2">C2 DOI mismatch</a></td>
+  </tr>
+  <tr id="ref-17">
+    <td>17</td>
+    <td>Peroni S, Shotton D. OpenCitations, an infrastructure organization for open scholarship. Quantitative Science Studies. 2020 Feb; 1(1):428-44. https://doi.org/10.1162/qss_a_00023</td>
+    <td>Matched (0.99)</td>
+    <td><a href="https://doi.org/10.1162/qss_a_00023">10.1162/qss_a_00023</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-18">
+    <td>18</td>
+    <td>Heibi I, Peroni S, Shotton D. Software review: COCI, the OpenCitations Index of Crossref open DOI-to- DOI citations. Scientometrics. 2019 Nov; 121(2):1213-28. https://doi.org/10.1007/s11192-019-03217-6</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/s11192-019-03217-6">10.1007/s11192-019-03217-6</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-19">
+    <td>19</td>
+    <td>Heibi I, Peroni S. LCC and Scimago indexes. Zenodo [Data set]. 2021. https://doi.org/10.5281/zenodo. 4767023</td>
+    <td>Matched (0.90)</td>
+    <td><a href="https://doi.org/10.5281/zenodo.4767022">10.5281/zenodo.4767022</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-20">
+    <td>20</td>
+    <td>Suppe F. The structure of a scientific paper. Philos Sci. 1998; 65(3):381-405.</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1086/392651">10.1086/392651</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-21">
+    <td>21</td>
+    <td>Peroni S, Shotton D. FaBiO and CiTO: Ontologies for describing bibliographic resources and citations. J Web Semant. 2012 Dec; 17:33-43. https://doi.org/10.1016/j.websem.2012.08.001</td>
+    <td>Matched (0.99)</td>
+    <td><a href="https://doi.org/10.1016/j.websem.2012.08.001">10.1016/j.websem.2012.08.001</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-22" class="review">
+    <td>22</td>
+    <td>Ramos J. Using tf-idf to determine word relevance in document queries. In Proceedings of the first instructional conference on machine learning 2003 Dec 3 (Vol. 242, No. 1, pp. 29-48).</td>
+    <td>Unresolved</td>
+    <td></td>
+    <td><a href="#flag-3">C2 unresolved reference</a></td>
+  </tr>
+  <tr id="ref-23" class="info">
+    <td>23</td>
+    <td>Brownlee J. A Gentle Introduction to the Bag-of-Words Model. 2017 Oct 09. Available from: https:// machinelearningmastery.com/gentle-introduction-bag-words-model/</td>
+    <td>Unresolved</td>
+    <td></td>
+    <td><a href="#flag-5">C2 unresolved reference</a></td>
+  </tr>
+  <tr id="ref-24" class="info">
+    <td>24</td>
+    <td>Bengfort B, Bilbro R, Ojeda T. Applied text analysis with Python: enabling language-aware data prod- ucts with machine learning. First edition. Sebastopol, CA: O&#39;Reilly Media, Inc; 2018. 310 p.</td>
+    <td>Unresolved</td>
+    <td></td>
+    <td><a href="#flag-6">C2 unresolved reference</a></td>
+  </tr>
+  <tr id="ref-25">
+    <td>25</td>
+    <td>Truica C-O, Radulescu F, Boicea A. Comparing Different Term Weighting Schemas for Topic Modeling. In: 2016 18th International Symposium on Symbolic and Numeric Algorithms for Scientific Computing (SYNASC) [Internet].</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1109/synasc.2016.055">10.1109/synasc.2016.055</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-26" class="info">
+    <td>26</td>
+    <td>Timisoara, Romania: IEEE; 2016 [cited 2020 Jul 21]. p. 307-10. https://doi.org/ 10.1109/SYNASC.2016.055</td>
+    <td>Unresolved</td>
+    <td></td>
+    <td><a href="#flag-7">C2 incomplete reference</a></td>
+  </tr>
+  <tr id="ref-27">
+    <td>27</td>
+    <td>Jelodar H, Wang Y, Yuan C, Feng X, Jiang X, Li Y, et al. Latent Dirichlet allocation (LDA) and topic modeling: models, applications, a survey. Multimed Tools Appl. 2019 Jun; 78(11):15169-211. https:// doi.org/10.1007/s11042-018-6894-4</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1007/s11042-018-6894-4">10.1007/s11042-018-6894-4</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-28">
+    <td>28</td>
+    <td>Zhao W, Chen JJ, Perkins R, Liu Z, Ge W, Ding Y, et al. A heuristic approach to determine an appropri- ate number of topics in topic modeling. BMC Bioinformatics. 2015 Dec; 16(S13):S8. https://doi.org/10. 1186/1471-2105-16-S13-S8 PMID: 26424364</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1186/1471-2105-16-s13-s8">10.1186/1471-2105-16-s13-s8</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-29">
+    <td>29</td>
+    <td>Arun R, Suresh V, Veni Madhavan CE, Narasimha Murthy MN. On Finding the Natural Number of Top- ics with Latent Dirichlet Allocation: Some Observations. In: Zaki MJ, Yu JX, Ravindran B, Pudi V, edi- tors. Advances in Knowledge Discovery and Data Mining [Internet].</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/978-3-642-13657-3_43">10.1007/978-3-642-13657-3_43</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-30" class="info">
+    <td>30</td>
+    <td>Berlin, Heidelberg: Springer Berlin Heidelberg; 2010 [cited 2021 Jan 12]. p. 391-402. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Mat- tern F, Mitchell JC, et al., editors. Lecture Notes in Computer Science; vol. 6118). https://doi.org/10. 1007/978-3-642-13657-3_43</td>
+    <td>Ambiguous</td>
+    <td></td>
+    <td><a href="#flag-8">C2 incomplete reference</a></td>
+  </tr>
+  <tr id="ref-31">
+    <td>31</td>
+    <td>Schmiedel T, Mu ¨ller O, vom Brocke J. Topic Modeling as a Strategy of Inquiry in Organizational Research: A Tutorial With an Application Example on Organizational Culture. Organ Res Methods. 2019 Oct; 22(4):941-68. https://doi.org/10.1177/1094428118773858</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1177/1094428118773858">10.1177/1094428118773858</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-32">
+    <td>32</td>
+    <td>Ferri P, Heibi I, Pareschi L, Peroni S. MITAO: A User Friendly and Modular Software for Topic Model- ling. PuntOorg Int J. 2020; 5(2):135-49. https://doi.org/10.19245/25.05.pij.5.2.3</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.19245/25.05.pij.5.2.3">10.19245/25.05.pij.5.2.3</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-33">
+    <td>33</td>
+    <td>Sievert C, Shirley KE. LDAvis: A method for visualizing and interpreting topics. 2014 [cited 2020 Jul 27]; https://doi.org/10.13140/2.1.1394.3043</td>
+    <td>Matched (0.88)</td>
+    <td><a href="https://doi.org/10.13140/2.1.1394.3043">10.13140/2.1.1394.3043</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-34" class="info">
+    <td>34</td>
+    <td>Chuang J, Manning CD, Heer J. Termite: visualization techniques for assessing textual topic models. In: Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &#39;12 [Inter- net].</td>
+    <td>Ambiguous</td>
+    <td></td>
+    <td><a href="#flag-9">C2 ambiguous reference</a></td>
+  </tr>
+  <tr id="ref-35" class="info">
+    <td>35</td>
+    <td>Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</td>
+    <td>Unresolved</td>
+    <td></td>
+    <td><a href="#flag-10">C2 incomplete reference</a></td>
+  </tr>
+  <tr id="ref-36" class="info">
+    <td>36</td>
+    <td>Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</td>
+    <td>Ambiguous</td>
+    <td></td>
+    <td><a href="#flag-11">C2 ambiguous reference</a></td>
+  </tr>
+  <tr id="ref-37" class="info">
+    <td>37</td>
+    <td>Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</td>
+    <td>Ambiguous</td>
+    <td></td>
+    <td><a href="#flag-12">C2 ambiguous reference</a></td>
+  </tr>
+  <tr id="ref-38">
+    <td>38</td>
+    <td>Ciancarini P, Di Iorio A, Nuzzolese AG, Peroni S, Vitali F. Evaluating Citation Functions in CiTO: Cogni- tive Issues. In: Presutti V, d&#39;Amato C, Gandon F, d&#39;Aquin M, Staab S, Tordai A, editors. The Semantic Web: Trends and Challenges [Internet]. Cham: Springer International Publishing; 2014 [cited 2021 May 7]. p. 580-94. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Kobsa A, Mattern F, et al., editors. Lecture Notes in Computer Science; vol. 8465). https://doi.org/10.1007/978-3-319-07443-6_39</td>
+    <td>Matched (1.00)</td>
+    <td><a href="https://doi.org/10.1007/978-3-319-07443-6_39">10.1007/978-3-319-07443-6_39</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-39">
+    <td>39</td>
+    <td>Heibi I, Peroni S. A methodology for gathering and annotating the raw-data/characteristics of the docu- ments citing a retracted article v2 [Internet]. 2020 Dec [cited 2022 Jan 24]. https://doi.org/10.17504/ protocols.io.bqqumvww</td>
+    <td>Matched (0.95)</td>
+    <td><a href="https://doi.org/10.17504/protocols.io.bqqumvww">10.17504/protocols.io.bqqumvww</a></td>
+    <td></td>
+  </tr>
+  <tr id="ref-40" class="info">
+    <td>40</td>
+    <td>Van der Vet PE, Nijveen H. Propagation of errors in citation networks: a study involving the entire cita- tion network of a widely cited paper published in, and later retracted from, the journal Nature. Res Integr Peer Rev. 2016 Dec; 1(1):3. https://doi.org/10.1186/s41073-016-0008-5 PMID: 29451542</td>
+    <td>Matched (0.98)</td>
+    <td><a href="https://doi.org/10.1186/s41073-016-0008-5">10.1186/s41073-016-0008-5</a></td>
+    <td><a href="#flag-4">C1 corrected reference</a></td>
+  </tr>
+  </tbody>
+</table>
+</section>
+</main>
+
+<footer class="wrap"><div class="site-foot run">
+<p>API calls: crossref.lookup 33, crossref.search 14, openalex.list 1, openalex.lookup 26, openalex.search 14, openalex.work 32.
+Errors: crossref.search.429 2. 
+OpenAlex cost at the paid price: $0.0141.
+No LLM review. 
+Config 2026-12-15.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarala Wimalaratne: open tools for open science</title>
+<meta name="description" content="Open tools for open science by Sarala Wimalaratne, starting with RefCheck, which finds retracted and unverifiable references in scholarly papers.">
+<link rel="canonical" href="https://sarala.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarala.github.io/">
+<meta property="og:title" content="Sarala Wimalaratne: open tools for open science">
+<meta property="og:description" content="Projects by Sarala Wimalaratne, starting with RefCheck, a reference checker for scholarly papers.">
+<meta property="og:image" content="https://sarala.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="open">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="index.html" aria-current="page">Sarala Wimalaratne</a>
+    <div><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/sarala">GitHub</a></div>
+  </nav>
+  <div class="wrap hero">
+    <div>
+      <h1>Open tools for open science</h1>
+      <p>Built on open data and open infrastructure.</p>
+    </div>
+    <svg class="lock" viewBox="0 0 420 520" role="img" aria-label="An open padlock">
+      <path d="M118 262V150a92 92 0 0 1 184 0v31" fill="none" stroke="#17212b" stroke-width="58" stroke-linecap="butt"/>
+      <path d="M118 262V150a92 92 0 0 1 184 0v22" fill="none" stroke="#fff" stroke-width="40"/>
+      <rect x="40" y="236" width="340" height="264" rx="26" fill="#17212b"/>
+      <circle cx="210" cy="346" r="34" fill="#f68212"/><path d="M196 362h28l12 74h-52z" fill="#f68212"/>
+    </svg>
+  </div>
+</header>
+<main id="main">
+  <section id="projects">
+    <div class="wrap project">
+      <div>
+        <h2>RefCheck</h2>
+        <p>Papers keep citing work long after it has been retracted, and reference lists can hide wrong or invented sources. RefCheck reads a paper's PDF, looks up each reference in open scholarly databases, and gives an editor a short list of the ones worth checking, with the evidence for each.</p>
+        <p>In tests on reference lists with planted problems, it found all 30 retracted papers, all 30 invented references and all 20 wrong DOIs.</p>
+        <div class="actions"><a class="btn" href="refcheck/index.html">How it works and how well</a><a href="refcheck/sample-report.html">Read a sample report</a></div>
+      </div>
+    <figure class="sheet">
+      <h3>References</h3>
+      <ol start="13">
+        <li>Schneider J, Ye D, Hill AM, Whitehorn AS. Continued post-retraction citation of a fraudulent clinical trial report… 2020.</li>
+        <li class="bad"><s>Wakefield A, Murch S, Anthony A, et al. Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998.</s><span class="note">Retracted in 2010, 12 years before this paper came out</span></li>
+        <li>Wang K, Shen Z, Huang C, et al. Microsoft academic graph: When experts are not enough. 2020.</li>
+        <li class="warn">Pentz E. CrossRef: a collaborative linking network. 2001.<span class="note">The DOI given here belongs to a different article</span></li>
+      </ol>
+      <figcaption>What RefCheck found in the reference list of <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> (Heibi and Peroni, CC BY). References shortened. The authors study retracted articles, so they cite this one on purpose.</figcaption>
+    </figure>
+    </div>
+  </section>
+  <section id="about">
+    <div class="wrap about">
+      <h2>About me</h2>
+      <p>I'm Sarala Wimalaratne, a technical product leader working on open tools and infrastructure for research. <a href="https://www.linkedin.com/in/sarala-wimalaratne-54622920/">More about me on LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Sarala Wimalaratne</span><a href="https://github.com/sarala">github.com/sarala</a></div></footer>
+</body>
+</html>

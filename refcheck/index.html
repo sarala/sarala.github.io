@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefCheck: find retracted and unverifiable references</title>
+<meta name="description" content="RefCheck reads a paper's PDF, checks every reference against open scholarly data, and reports the ones an editor should look at, with evidence.">
+<link rel="canonical" href="https://sarala.github.io/refcheck/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarala.github.io/refcheck/">
+<meta property="og:title" content="RefCheck: find retracted and unverifiable references">
+<meta property="og:description" content="Checks every reference in a paper against open scholarly data and shows an editor the evidence.">
+<meta property="og:image" content="https://sarala.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Sarala Wimalaratne</a>
+    <div><a href="index.html" aria-current="page">RefCheck</a><a href="https://github.com/sarala">GitHub</a></div>
+  </nav>
+  <div class="wrap title">
+    <h1>RefCheck</h1>
+    <p class="lead">Upload a paper and RefCheck looks up every reference in Crossref, OpenAlex and Retraction Watch. It then shows an editor which ones have been retracted, can't be found, or point to the wrong work.</p>
+    <div class="actions"><a class="btn" href="sample-report.html">Read a sample report</a><a href="https://github.com/sarala/refcheck">Code on GitHub</a></div>
+  </div>
+</header>
+<main id="main">
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>One finding, up close</h2>
+      </div>
+      <div>
+        <p>This comes from a real check of <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> with 40 references.</p>
+        <dl class="flag">
+          <div><dt>Severity</dt><dd class="sev">High</dd></div>
+          <div><dt>Reference 14</dt><dd>Wakefield et al., The Lancet, 1998</dd></div>
+          <div><dt>Finding</dt><dd>Retracted in February 2010, before this paper was published</dd></div>
+          <div><dt>Reported by</dt><dd>OpenAlex and Retraction Watch</dd></div>
+          <div><dt>Evidence</dt><dd><a href="https://doi.org/10.1016/s0140-6736(10)60175-4">The Lancet's retraction notice</a></dd></div>
+        </dl>
+        <p style="margin-top:22px">The citation is legitimate, because the paper is about how retracted articles get cited. A database lookup can't know that, so RefCheck presents flags as prompts for an editor and never as findings of misconduct. The sample report uses the lookup rules only. With AI review switched on, a model also reads the sentences around the citation.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Read the PDF</h3>GROBID extracts the authors, the reference list and the sentences that cite each reference.</li>
+        <li><h3>Find each work</h3>Each reference is matched to Crossref and OpenAlex. Doubtful matches are marked as doubtful.</li>
+        <li><h3>Run five checks</h3>Retractions, missing or wrong references, self-citation, heavy use of one journal or author, and authors' past retractions.</li>
+        <li><h3>Review the wording</h3>A Gemini model reads how a retracted work is cited. It can lower a flag's severity but can't remove the flag.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>How well it works</h2>
+      <ul class="results">
+        <li><strong>98.8% of matches correct</strong><p>1,685 of the 1,706 matches it made were right, across 47 open access papers. It found 95.9% of the 1,757 references that have a known DOI. This is the development set, which was also used for tuning.</p></li>
+        <li><strong>80 of 80 planted errors</strong><p>30 retracted papers, 30 invented references and 20 wrong DOIs were added to real reference lists kept aside for testing. RefCheck flagged every one.</p></li>
+        <li><strong>52 of 54 passages</strong><p>I labelled passages by hand for whether the authors show they know the cited paper has a problem. On the test set, the AI review agreed with me on 52 of 54. Both misses were cautious ones that left the flag's severity unchanged.</p></li>
+        <li><strong>One idea that didn't work</strong><p>Automatic prompt tuning raised the score on the development set from 42 to 46 out of 47, then lowered it on the test set from 52 to 50 out of 54. The original prompt stayed.</p></li>
+      </ul>
+      <p class="small muted" style="margin:8px 0 0">The datasets, run summaries and method are in the <a href="https://github.com/sarala/refcheck/tree/main/eval">evaluation folder on GitHub</a>.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>What's behind it</h2>
+      <div>
+        <p>RefCheck is a Python service built with FastAPI, Postgres, Redis, GROBID and DSPy. It runs on Google Cloud Run, shuts down when nobody is using it, and has a monthly spending cap. Claude Code wrote the code. I set the direction and the constraints, and labelled the test passages by hand. Each design decision is written up in the repository.</p>
+        <ul class="plain">
+          <li>The live demo is usually switched off to keep hosting free, so the sample report is the best way to see the output.</li>
+          <li>RefCheck only knows what its sources know. Reports, web pages and many books aren't indexed, so "not found" doesn't mean "invented".</li>
+          <li>The demo is for open access papers only. Please don't upload unpublished manuscripts.</li>
+        </ul>
+        <div class="actions"><a href="https://github.com/sarala/refcheck/tree/main/docs/decisions">Design decisions</a><a href="https://github.com/sarala/refcheck">Source code</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="../index.html">Sarala Wimalaratne</a><a href="https://github.com/sarala">github.com/sarala</a></div></footer>
+</body>
+</html>
