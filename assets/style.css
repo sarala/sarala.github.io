@@ -87,6 +87,8 @@ dl.flag .sev { color: var(--high); font-weight: 600; }
 .results li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 64px; border-top: 1px solid var(--rule); padding: 22px 0; align-items: baseline; }
 .results strong { font: 600 clamp(26px, 3vw, 34px)/1.15 var(--serif); color: var(--band); }
 .results p { margin: 0; }
+.diagram { display: block; max-width: 960px; margin: 28px 0 14px; }
+.diagram img { display: block; width: 100%; height: auto; }
 .plain { margin: 0; padding-left: 1.1em; } .plain li { margin-bottom: .6em; max-width: 64ch; }
 
 footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; color: var(--muted); font-size: 16px; }
