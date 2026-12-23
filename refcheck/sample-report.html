@@ -107,7 +107,7 @@
   <h1>A protocol to gather, characterize and analyze incoming citations of retracted articles</h1>
   <p class="authors"><a href="https://openalex.org/A5006728922">Ivan Heibi</a>, <a href="https://openalex.org/A5031461768">Silvio Peroni</a></p>
   <p>
-Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/journal.pone.0270872">10.1371/journal.pone.0270872</a> ·     Checked 2026-12-23 15:25 UTC
+Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/journal.pone.0270872">10.1371/journal.pone.0270872</a> ·     Checked 2026-12-23 17:52 UTC
   </p>
 </div>
 </header>
@@ -116,13 +116,13 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
 <h2>Summary</h2>
 <dl class="counts">
   <div class="all"><dt>references</dt><dd>40</dd></div>
-  <div class="m"><dt>matched</dt><dd>31</dd></div>
-  <div class="a"><dt>ambiguous</dt><dd>4</dd></div>
+  <div class="m"><dt>matched</dt><dd>32</dd></div>
+  <div class="a"><dt>ambiguous</dt><dd>3</dd></div>
   <div class="u"><dt>unresolved</dt><dd>5</dd></div>
 </dl>
 <div class="bar" aria-hidden="true">
-  <span class="m" style="flex: 31"></span>
-  <span class="a" style="flex: 4"></span>
+  <span class="m" style="flex: 32"></span>
+  <span class="a" style="flex: 3"></span>
   <span class="u" style="flex: 5"></span>
 </div>
 <p class="note">Matched references were found in Crossref or OpenAlex. Ambiguous ones have several possible matches, and unresolved ones have no close match.</p>
@@ -130,15 +130,18 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
 
 <section>
 <h2>Flags</h2>
-<p class="tally"><b class="high">1 high</b> · <b class="review">2 review</b> · <b class="info">9 info</b></p>
+<p class="tally"><b class="high">0 high</b> · <b class="review">3 review</b> · <b class="info">8 info</b></p>
 <p class="note">Flags are prompts for an editor's judgement, not findings of misconduct. Citing a retracted paper is often legitimate, for example to discuss the retraction.</p>
-<article class="flag high" id="flag-1">
-  <div class="side"><b class="high">High</b>
+<article class="flag review" id="flag-1">
+  <div class="side"><b class="review">Review</b>
     C1 retracted reference<br>
     Confidence 0.97</div>
   <div>
     <h3>Reference 14 cites a retracted work (retraction dated 2010-02-06).</h3>
-<blockquote><a href="#ref-14">[14]</a> Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</blockquote>    <p class="explain">Reported by: OpenAlex, Retraction Watch. Earliest notice 2010-02-06. Manuscript published 2022-07-19; the notice came before it. Reference resolution confidence 0.97.</p>
+<blockquote><a href="#ref-14">[14]</a> Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</blockquote>    <p class="explain">Reported by: OpenAlex, Retraction Watch. Earliest notice 2010-02-06. Manuscript published 2022-07-19; the notice came before it. Reference resolution confidence 0.97. LLM reading of 1 of 1 citing passages: cited to discuss its retraction (1). Severity lowered from high to review.</p>
+    <ul>
+      <li>“To this end, we use some of the outcomes of our preliminary experience on the analysis of a specific retraction case: &#34;Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children&#34; by Wakefield et al., published in 1998 [14].” <span class="explain">discusses retraction (LLM): The passage discusses the cited work specifically as a retraction case for analysis.</span></li>
+    </ul>
     <ul>
       <li><a href="https://doi.org/10.1016/s0140-6736(97)11096-0" rel="noopener noreferrer">Cited work: doi:10.1016/s0140-6736(97)11096-0</a></li>
       <li><a href="https://openalex.org/W2117847125" rel="noopener noreferrer">Cited work in OpenAlex: W2117847125</a></li>
@@ -242,7 +245,7 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
     Confidence 0.40</div>
   <div>
     <h3>Reference 30 could not be confirmed: its DOI points to &#34;On Finding the Natural Number of Topics with Latent Dirichlet Allocation: Some Observations&#34;, but the reference has no matching title.</h3>
-<blockquote><a href="#ref-30">[30]</a> Berlin, Heidelberg: Springer Berlin Heidelberg; 2010 [cited 2021 Jan 12]. p. 391-402. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Mat- tern F, Mitchell JC, et al., editors. Lecture Notes in Computer Science; vol. 6118). https://doi.org/10. 1007/978-3-642-13657-3_43</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.4119); search: 5 crossref + 5 openalex -&gt; 10 candidates; decision: ambiguous, top score 0.6942 below accept 0.82.</p>
+<blockquote><a href="#ref-30">[30]</a> Berlin, Heidelberg: Springer Berlin Heidelberg; 2010 [cited 2021 Jan 12]. p. 391-402. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Mat- tern F, Mitchell JC, et al., editors. Lecture Notes in Computer Science; vol. 6118). https://doi.org/10. 1007/978-3-642-13657-3_43</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.4119); search: 5 crossref + 5 openalex -&gt; 10 candidates; decision: ambiguous, top score 0.6942 below accept 0.82; adjudication: none of the candidates.</p>
     <ul>
       <li><a href="https://doi.org/10.1007/978-3-642-13657-3_43" rel="noopener noreferrer">Cited DOI: 10.1007/978-3-642-13657-3_43</a></li>
       <li><a href="https://doi.org/10.1007/978-3-642-13657-3_43" rel="noopener noreferrer">DOI record: doi:10.1007/978-3-642-13657-3_43</a></li>
@@ -254,28 +257,31 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
 </article>
 <article class="flag info" id="flag-9">
   <div class="side"><b class="info">Info</b>
-    C2 ambiguous reference<br>
-    Confidence 0.50</div>
+    C2 incomplete reference<br>
+    Confidence 0.40</div>
   <div>
-    <h3>Reference 34 could not be matched to a single work.</h3>
-<blockquote><a href="#ref-34">[34]</a> Chuang J, Manning CD, Heer J. Termite: visualization techniques for assessing textual topic models. In: Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &#39;12 [Inter- net].</blockquote>    <p class="explain">decision: ambiguous, top score 0.571 below accept 0.82.</p>
+    <h3>Reference 35 could not be confirmed: its DOI points to &#34;Termite&#34;, but the reference has no matching title.</h3>
+<blockquote><a href="#ref-35">[35]</a> Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.2391); search: 5 crossref + 0 openalex -&gt; 5 candidates; decision: unresolved, top score 0.2679 below floor 0.55.</p>
     <ul>
-      <li><a href="https://doi.org/10.1609/aaai.v29i1.9268" rel="noopener noreferrer">Closest candidate (score 0.57): Visualization Techniques for Topic Model Checking, 2015</a></li>
-      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">Closest candidate (score 0.49): Termite, 2012</a></li>
-      <li><a href="https://doi.org/10.1145/2909132.2909252" rel="noopener noreferrer">Closest candidate (score 0.48): Assessing Topic Representations for Gist-Forming, 2016</a></li>
+      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">Cited DOI: 10.1145/2254556.2254572</a></li>
+      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">DOI record: doi:10.1145/2254556.2254572</a></li>
+      <li><a href="https://doi.org/10.2307/jj.17072564.7" rel="noopener noreferrer">Closest candidate (score 0.27): Capri to Sicily, 2020</a></li>
+      <li><a href="https://doi.org/10.1016/b978-0-12-814960-7.00024-5" rel="noopener noreferrer">Closest candidate (score 0.26): Fine-scale seabed habitats off Capri Island, southern Italy, 2020</a></li>
+      <li><a href="https://doi.org/10.5194/egusphere-egu24-20881" rel="noopener noreferrer">Closest candidate (score 0.26): Hitchikers’s Guide to Capri Island’s Geotourism, Italy, 2025</a></li>
     </ul>
   </div>
 </article>
 <article class="flag info" id="flag-10">
   <div class="side"><b class="info">Info</b>
-    C2 incomplete reference<br>
-    Confidence 0.40</div>
+    C2 ambiguous reference<br>
+    Confidence 0.50</div>
   <div>
-    <h3>Reference 35 could not be confirmed: its DOI points to &#34;Termite&#34;, but the reference has no matching title.</h3>
-<blockquote><a href="#ref-35">[35]</a> Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</blockquote>    <p class="explain">Decision path: doi: found, metadata disagrees (score 0.2391); search: crossref failed; search: 0 crossref + 0 openalex -&gt; 0 candidates; decision: unresolved, top score 0.2391 below floor 0.55.</p>
+    <h3>Reference 36 could not be matched to a single work.</h3>
+<blockquote><a href="#ref-36">[36]</a> Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</blockquote>    <p class="explain">adjudication: none of the candidates.</p>
     <ul>
-      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">Cited DOI: 10.1145/2254556.2254572</a></li>
-      <li><a href="https://doi.org/10.1145/2254556.2254572" rel="noopener noreferrer">DOI record: doi:10.1145/2254556.2254572</a></li>
+      <li><a href="https://doi.org/10.1007/s11192-021-04097-5" rel="noopener noreferrer">Closest candidate (score 0.79): A qualitative and quantitative analysis of open citations to retracted articles: the Wakefield 1998 et al.&#39;s case, 2021</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.4024337" rel="noopener noreferrer">Closest candidate (score 0.75): Methodology data of &#34;A qualitative and quantitative citation analysis toward retracted articles: a case of study&#34;, 2020</a></li>
+      <li><a href="https://doi.org/10.1162/qss_a_00222" rel="noopener noreferrer">Closest candidate (score 0.72): A quantitative and qualitative open citation analysis of retracted articles in the humanities, 2022</a></li>
     </ul>
   </div>
 </article>
@@ -284,22 +290,8 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
     C2 ambiguous reference<br>
     Confidence 0.50</div>
   <div>
-    <h3>Reference 36 could not be matched to a single work.</h3>
-<blockquote><a href="#ref-36">[36]</a> Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</blockquote>    <p class="explain">decision: ambiguous, top score 0.794 below accept 0.82.</p>
-    <ul>
-      <li><a href="https://doi.org/10.1007/s11192-021-04097-5" rel="noopener noreferrer">Closest candidate (score 0.79): A qualitative and quantitative analysis of open citations to retracted articles: the Wakefield 1998 et al.&#39;s case, 2021</a></li>
-      <li><a href="https://doi.org/10.5281/zenodo.4024337" rel="noopener noreferrer">Closest candidate (score 0.75): Methodology data of &#34;A qualitative and quantitative citation analysis toward retracted articles: a case of study&#34;, 2020</a></li>
-      <li><a href="https://doi.org/10.1162/qss_a_00222" rel="noopener noreferrer">Closest candidate (score 0.72): A quantitative and qualitative open citation analysis of retracted articles in the humanities, 2022</a></li>
-    </ul>
-  </div>
-</article>
-<article class="flag info" id="flag-12">
-  <div class="side"><b class="info">Info</b>
-    C2 ambiguous reference<br>
-    Confidence 0.50</div>
-  <div>
     <h3>Reference 37 could not be matched to a single work.</h3>
-<blockquote><a href="#ref-37">[37]</a> Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</blockquote>    <p class="explain">decision: ambiguous, top score 0.7022 below accept 0.82.</p>
+<blockquote><a href="#ref-37">[37]</a> Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</blockquote>    <p class="explain">adjudication: none of the candidates.</p>
     <ul>
       <li><a href="https://doi.org/10.1007/978-3-642-41242-4_30" rel="noopener noreferrer">Closest candidate (score 0.70): Identifying Functions of Citations with CiTalO, 2013</a></li>
       <li><a href="https://doi.org/10.1007/978-3-642-41242-4_6" rel="noopener noreferrer">Closest candidate (score 0.68): Characterising Citations in Scholarly Documents: The CiTalO Framework, 2013</a></li>
@@ -405,7 +397,7 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
     <td><a href="https://doi.org/10.1007/s11192-020-03631-1">10.1007/s11192-020-03631-1</a></td>
     <td></td>
   </tr>
-  <tr id="ref-14" class="high">
+  <tr id="ref-14" class="review">
     <td>14</td>
     <td>Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</td>
     <td>Matched (0.97)</td>
@@ -545,33 +537,33 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
     <td><a href="https://doi.org/10.13140/2.1.1394.3043">10.13140/2.1.1394.3043</a></td>
     <td></td>
   </tr>
-  <tr id="ref-34" class="info">
+  <tr id="ref-34">
     <td>34</td>
     <td>Chuang J, Manning CD, Heer J. Termite: visualization techniques for assessing textual topic models. In: Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &#39;12 [Inter- net].</td>
-    <td>Ambiguous</td>
+    <td>Matched (0.49)</td>
+    <td><a href="https://doi.org/10.1145/2254556.2254572">10.1145/2254556.2254572</a></td>
     <td></td>
-    <td><a href="#flag-9">C2 ambiguous reference</a></td>
   </tr>
   <tr id="ref-35" class="info">
     <td>35</td>
     <td>Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</td>
     <td>Unresolved</td>
     <td></td>
-    <td><a href="#flag-10">C2 incomplete reference</a></td>
+    <td><a href="#flag-9">C2 incomplete reference</a></td>
   </tr>
   <tr id="ref-36" class="info">
     <td>36</td>
     <td>Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</td>
     <td>Ambiguous</td>
     <td></td>
-    <td><a href="#flag-11">C2 ambiguous reference</a></td>
+    <td><a href="#flag-10">C2 ambiguous reference</a></td>
   </tr>
   <tr id="ref-37" class="info">
     <td>37</td>
     <td>Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</td>
     <td>Ambiguous</td>
     <td></td>
-    <td><a href="#flag-12">C2 ambiguous reference</a></td>
+    <td><a href="#flag-11">C2 ambiguous reference</a></td>
   </tr>
   <tr id="ref-38">
     <td>38</td>
@@ -600,10 +592,10 @@ Published 2022-07-19 · Social Sciences · DOI <a href="https://doi.org/10.1371/
 </main>
 
 <footer class="wrap"><div class="site-foot run">
-<p>API calls: crossref.lookup 33, crossref.search 14, openalex.list 1, openalex.lookup 26, openalex.search 14, openalex.work 32.
-Errors: crossref.search.429 2. 
-OpenAlex cost at the paid price: $0.0141.
-No LLM review. 
+<p>API calls: crossref.search 1.
+Errors: crossref.search.429 1. 
+OpenAlex cost at the paid price: $0.0000.
+LLM gemini-3.5-flash-lite: 0 calls, 5 cached, 0 failed, $0.0000 at the paid price. 
 Config 2026-12-15.</p>
 </div></footer>
 </body>
