@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kgcheck report: Demo graph: ten targets, their drugs and their diseases</title>
+<style>
+:root { --ink:#17212b; --muted:#5b6b7a; --line:#e3e8ed; --bad:#b3261e; --warn:#8a6100; --ok:#1f6f43; }
+* { box-sizing:border-box }
+body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff }
+.wrap { max-width:1100px; margin:0 auto; padding:0 24px }
+header { border-bottom:1px solid var(--line); padding:32px 0 24px }
+h1 { font-size:1.5rem; margin:0 0 6px }
+.lead { color:var(--muted); margin:0 }
+dl.stats { display:flex; flex-wrap:wrap; gap:28px; margin:24px 0 0; padding:0 }
+dl.stats div { margin:0 }
+dl.stats dt { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
+dl.stats dd { margin:2px 0 0; font-size:1.5rem; font-variant-numeric:tabular-nums }
+.note { background:#f7f9fb; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:24px 0; font-size:.92rem; color:var(--muted) }
+table { width:100%; border-collapse:collapse; margin:8px 0 48px; font-size:.92rem }
+th, td { text-align:left; vertical-align:top; padding:12px 10px; border-bottom:1px solid var(--line) }
+th { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); position:sticky; top:0; background:#fff }
+code { font:.85rem ui-monospace,SFMono-Regular,Menlo,monospace }
+.ids { margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+.ids a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); font:.8rem ui-monospace,monospace }
+.st { font-size:.72rem; padding:1px 6px; border-radius:99px; background:#eef2f6; color:var(--muted) }
+.st.merged, .st.retired_no_pointer, .st.unresolved { background:#fdecea; color:var(--bad) }
+.state { font-weight:600 }
+.state.in_doubt { color:var(--bad) }
+.state.confirmed { color:var(--ok) }
+.state.proposed { color:var(--warn) }
+tr.in_doubt { background:#fffafa }
+.reason { margin:4px 0 0; color:var(--muted) }
+.notes { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:.86rem }
+.chk { font:.74rem ui-monospace,monospace; background:#eef2f6; padding:1px 5px; border-radius:4px }
+.cascade { margin:6px 0 0; font-size:.84rem; color:var(--bad) }
+.fiction { margin-left:8px; font-size:.72rem; padding:1px 6px; border-radius:99px; background:#fff4e5; color:#8a4b00 }
+.src { font-size:.84rem }
+.muted { color:var(--muted) }
+footer { border-top:1px solid var(--line); padding:24px 0 60px; color:var(--muted); font-size:.88rem }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Demo graph: ten targets, their drugs and their diseases</h1>
+<p class="lead">Graph dated 2026-12-24, checked 2026-12-24 against
+Open Targets release 26.09 and EBI&rsquo;s Ontology Lookup Service.</p>
+<dl class="stats">
+<div><dt>facts</dt><dd>47</dd></div>
+<div><dt>confirmed</dt><dd>40</dd></div> <div><dt>in doubt</dt><dd>7</dd></div>
+<div><dt>changed this pass</dt><dd>9</dd></div>
+</dl>
+</div></header>
+<main class="wrap">
+<p class="note">Public rows come from Open Targets release 26.09 (CC0), pulled on 2026-12-24, and use the identifiers that release gives, unchanged. The graph is a sample of that release, extended to include every row whose disease identifier the full scan flagged: across all 762 distinct disease identifiers, 759 were current. Rows marked internal are fictional research results with real, current identifiers, included to show what a private graph looks like; they describe no real experiment. No state on this page is a claim about biology.
+&ldquo;In doubt&rdquo; means something underneath a fact has moved, not that the
+fact is false.</p>
+<table>
+<thead><tr><th>Fact</th><th>Claim and identifiers</th>
+<th>State and why</th><th>Provenance</th></tr></thead>
+<tbody>
+<tr class="in_doubt">
+<td><code>F005</code></td>
+<td>Baricitinib may treat pyoderma gangrenosum (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2105759'>CHEMBL:CHEMBL2105759</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/efo/classes/http%253A%252F%252Fwww.ebi.ac.uk%252Fefo%252FEFO_0006835'>EFO:0006835</a><span class='st merged'>merged</span></div><p class='cascade'>1 fact(s) rest on this one: I002</p></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">EFO:0006835 (&#x27;pyoderma gangrenosum&#x27;) has been merged into MONDO:0018824. The fact cites an identifier that no longer stands.</p>
+<ul class="notes"><li><span class='chk'>E2-merged</span> EFO:0006835 (&#x27;pyoderma gangrenosum&#x27;) has been merged into MONDO:0018824. The fact cites an identifier that no longer stands.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F007</code></td>
+<td>Abivertinib Maleate may treat non-small cell lung carcinoma (via EGFR)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4297866'>CHEMBL:CHEMBL4297866</a><span class='st merged'>merged</span> <a href='https://platform.opentargets.org/target/ENSG00000146648'>ENSEMBL:ENSG00000146648</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">CHEMBL:CHEMBL4297866 (&#x27;Abivertinib Maleate&#x27;) has been merged into CHEMBL:CHEMBL4297865. The fact cites an identifier that no longer stands.</p>
+<ul class="notes"><li><span class='chk'>E2-merged</span> CHEMBL:CHEMBL4297866 (&#x27;Abivertinib Maleate&#x27;) has been merged into CHEMBL:CHEMBL4297865. The fact cites an identifier that no longer stands.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F009</code></td>
+<td>Mobocertinib Succinate may treat non-small cell lung carcinoma (via EGFR)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4802239'>CHEMBL:CHEMBL4802239</a><span class='st merged'>merged</span> <a href='https://platform.opentargets.org/target/ENSG00000146648'>ENSEMBL:ENSG00000146648</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">CHEMBL:CHEMBL4802239 (&#x27;Mobocertinib Succinate&#x27;) has been merged into CHEMBL:CHEMBL4650319. The fact cites an identifier that no longer stands.</p>
+<ul class="notes"><li><span class='chk'>E2-merged</span> CHEMBL:CHEMBL4802239 (&#x27;Mobocertinib Succinate&#x27;) has been merged into CHEMBL:CHEMBL4650319. The fact cites an identifier that no longer stands.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F011</code></td>
+<td>Dacomitinib may treat non-small cell lung carcinoma (via ERBB2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2105719'>CHEMBL:CHEMBL2105719</a><span class='st merged'>merged</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">CHEMBL:CHEMBL2105719 (&#x27;Dacomitinib&#x27;) has been merged into CHEMBL:CHEMBL2110732. The fact cites an identifier that no longer stands.</p>
+<ul class="notes"><li><span class='chk'>E2-merged</span> CHEMBL:CHEMBL2105719 (&#x27;Dacomitinib&#x27;) has been merged into CHEMBL:CHEMBL2110732. The fact cites an identifier that no longer stands.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F016</code></td>
+<td>Arq-736 may treat neoplasm (via BRAF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL5314407'>CHEMBL:CHEMBL5314407</a><span class='st merged'>merged</span> <a href='https://platform.opentargets.org/target/ENSG00000157764'>ENSEMBL:ENSG00000157764</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005070'>MONDO:0005070</a><span class='st current'>current</span></div></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">CHEMBL:CHEMBL5314407 (&#x27;Arq-736&#x27;) has been merged into CHEMBL:CHEMBL5316167. The fact cites an identifier that no longer stands.</p>
+<ul class="notes"><li><span class='chk'>E2-merged</span> CHEMBL:CHEMBL5314407 (&#x27;Arq-736&#x27;) has been merged into CHEMBL:CHEMBL5316167. The fact cites an identifier that no longer stands.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F025</code></td>
+<td>Ongericimab may treat Combined hyperlipidemia (via PCSK9)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4594566'>CHEMBL:CHEMBL4594566</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000169174'>ENSEMBL:ENSG00000169174</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/ordo/classes/http%253A%252F%252Fwww.orpha.net%252FORDO%252FOrphanet_79211'>Orphanet:79211</a><span class='st retired_no_pointer'>retired no pointer</span></div><p class='cascade'>1 fact(s) rest on this one: I004</p></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">Orphanet:79211 (&#x27;Combined hyperlipidemia&#x27;) was retired with nothing to point to. It still reads correctly and resolves to nothing.</p>
+<ul class="notes"><li><span class='chk'>E3-retired-no-pointer</span> Orphanet:79211 (&#x27;Combined hyperlipidemia&#x27;) was retired with nothing to point to. It still reads correctly and resolves to nothing.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="in_doubt">
+<td><code>F026</code></td>
+<td>Tafolecimab may treat Combined hyperlipidemia (via PCSK9)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4594554'>CHEMBL:CHEMBL4594554</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000169174'>ENSEMBL:ENSG00000169174</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/ordo/classes/http%253A%252F%252Fwww.orpha.net%252FORDO%252FOrphanet_79211'>Orphanet:79211</a><span class='st retired_no_pointer'>retired no pointer</span></div></td>
+<td><span class="state in_doubt">in doubt</span>
+<p class="reason">Orphanet:79211 (&#x27;Combined hyperlipidemia&#x27;) was retired with nothing to point to. It still reads correctly and resolves to nothing.</p>
+<ul class="notes"><li><span class='chk'>E3-retired-no-pointer</span> Orphanet:79211 (&#x27;Combined hyperlipidemia&#x27;) was retired with nothing to point to. It still reads correctly and resolves to nothing.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>A001</code></td>
+<td>Ruxolitinib may treat hepatocellular carcinoma (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1789941'>CHEMBL:CHEMBL1789941</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007256'>MONDO:0007256</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Every identifier resolved and is current.</p>
+<ul class="notes"><li><span class='chk'>C2-no-public-counterpart</span> No public counterpart in Open Targets. This says nothing either way about whether the claim holds.</li></ul></td>
+<td class="src">Model proposal, 2026 intake<br><span class="muted">asserted 2026-12-01<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>A002</code></td>
+<td>Trastuzumab may treat gastric carcinoma (via ERBB2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201585'>CHEMBL:CHEMBL1201585</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004950'>MONDO:0004950</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Model proposal, 2026 intake<br><span class="muted">asserted 2026-12-01<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F001</code></td>
+<td>Izencitinib may treat ulcerative colitis (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4650343'>CHEMBL:CHEMBL4650343</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005101'>MONDO:0005101</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2_3.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F002</code></td>
+<td>Xl-019 may treat acquired polycythemia vera (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3545328'>CHEMBL:CHEMBL3545328</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0009891'>MONDO:0009891</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_3.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F003</code></td>
+<td>Pacritinib may treat myelofibrosis (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2035187'>CHEMBL:CHEMBL2035187</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0044903'>MONDO:0044903</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at APPROVAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F004</code></td>
+<td>Zotiraciclib may treat anaplastic astrocytoma (via JAK2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1944698'>CHEMBL:CHEMBL1944698</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0016684'>MONDO:0016684</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F006</code></td>
+<td>Pelitinib may treat lymphoma (via EGFR)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL607707'>CHEMBL:CHEMBL607707</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000146648'>ENSEMBL:ENSG00000146648</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005062'>MONDO:0005062</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F008</code></td>
+<td>Mavelertinib may treat non-small cell lung carcinoma (via EGFR)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3989970'>CHEMBL:CHEMBL3989970</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000146648'>ENSEMBL:ENSG00000146648</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F010</code></td>
+<td>Afatinib may treat non-small cell lung carcinoma (via ERBB2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1173655'>CHEMBL:CHEMBL1173655</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F012</code></td>
+<td>Tesevatinib may treat non-small cell lung carcinoma (via ERBB2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3544983'>CHEMBL:CHEMBL3544983</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_3.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F013</code></td>
+<td>Aee-788 may treat glioblastoma (via ERBB2)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL587723'>CHEMBL:CHEMBL587723</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0018177'>MONDO:0018177</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F014</code></td>
+<td>Lifirafenib may treat endometrial cancer (via BRAF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4209157'>CHEMBL:CHEMBL4209157</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000157764'>ENSEMBL:ENSG00000157764</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011962'>MONDO:0011962</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F015</code></td>
+<td>Raf-265 may treat melanoma (via BRAF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL558752'>CHEMBL:CHEMBL558752</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000157764'>ENSEMBL:ENSG00000157764</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005105'>MONDO:0005105</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F017</code></td>
+<td>Dabrafenib may treat melanoma (via BRAF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2028663'>CHEMBL:CHEMBL2028663</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000157764'>ENSEMBL:ENSG00000157764</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005105'>MONDO:0005105</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F018</code></td>
+<td>Asp-3026 may treat diffuse large B-cell lymphoma (via ALK)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3545360'>CHEMBL:CHEMBL3545360</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000171094'>ENSEMBL:ENSG00000171094</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0018905'>MONDO:0018905</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F019</code></td>
+<td>Ceritinib may treat non-small cell lung carcinoma (via ALK)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2403108'>CHEMBL:CHEMBL2403108</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000171094'>ENSEMBL:ENSG00000171094</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F020</code></td>
+<td>Cep-37440 may treat neoplasm (via ALK)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3951811'>CHEMBL:CHEMBL3951811</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000171094'>ENSEMBL:ENSG00000171094</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005070'>MONDO:0005070</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F021</code></td>
+<td>Conteltinib may treat pancreatic neoplasm (via ALK)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3899477'>CHEMBL:CHEMBL3899477</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000171094'>ENSEMBL:ENSG00000171094</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0021040'>MONDO:0021040</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_1_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_1_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F022</code></td>
+<td>Evolocumab may treat cardiovascular disorder (via PCSK9)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2364655'>CHEMBL:CHEMBL2364655</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000169174'>ENSEMBL:ENSG00000169174</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004995'>MONDO:0004995</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F023</code></td>
+<td>Frovocimab may treat cardiovascular disorder (via PCSK9)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4298016'>CHEMBL:CHEMBL4298016</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000169174'>ENSEMBL:ENSG00000169174</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004995'>MONDO:0004995</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F024</code></td>
+<td>Alirocumab may treat cardiovascular disorder (via PCSK9)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2109540'>CHEMBL:CHEMBL2109540</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000169174'>ENSEMBL:ENSG00000169174</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004995'>MONDO:0004995</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F027</code></td>
+<td>Certolizumab Pegol may treat rheumatoid arthritis (via TNF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201831'>CHEMBL:CHEMBL1201831</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000232810'>ENSEMBL:ENSG00000232810</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008383'>MONDO:0008383</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F028</code></td>
+<td>Golimumab may treat ankylosing spondylitis (via TNF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201833'>CHEMBL:CHEMBL1201833</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000232810'>ENSEMBL:ENSG00000232810</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005306'>MONDO:0005306</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F029</code></td>
+<td>Etanercept may treat psoriatic arthritis (via TNF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201572'>CHEMBL:CHEMBL1201572</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000232810'>ENSEMBL:ENSG00000232810</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011849'>MONDO:0011849</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at WITHDRAWAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at WITHDRAWAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F030</code></td>
+<td>Infliximab may treat rheumatoid arthritis (via TNF)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201581'>CHEMBL:CHEMBL1201581</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000232810'>ENSEMBL:ENSG00000232810</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008383'>MONDO:0008383</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F031</code></td>
+<td>Levilimab may treat immune system disorder (via IL6R)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4650406'>CHEMBL:CHEMBL4650406</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000160712'>ENSEMBL:ENSG00000160712</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005046'>MONDO:0005046</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at APPROVAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F032</code></td>
+<td>Sarilumab may treat rheumatoid arthritis (via IL6R)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2108730'>CHEMBL:CHEMBL2108730</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000160712'>ENSEMBL:ENSG00000160712</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008383'>MONDO:0008383</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F033</code></td>
+<td>Vobarilizumab may treat type 1 diabetes mellitus (via IL6R)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3833343'>CHEMBL:CHEMBL3833343</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000160712'>ENSEMBL:ENSG00000160712</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005147'>MONDO:0005147</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F034</code></td>
+<td>Satralizumab may treat neuromyelitis optica (via IL6R)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3833307'>CHEMBL:CHEMBL3833307</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000160712'>ENSEMBL:ENSG00000160712</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0019100'>MONDO:0019100</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F035</code></td>
+<td>Muparfostat may treat hepatocellular carcinoma (via VEGFA)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4297163'>CHEMBL:CHEMBL4297163</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000112715'>ENSEMBL:ENSG00000112715</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007256'>MONDO:0007256</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_3.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F036</code></td>
+<td>Pegaptanib Sodium may treat wet macular degeneration (via VEGFA)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201421'>CHEMBL:CHEMBL1201421</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000112715'>ENSEMBL:ENSG00000112715</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005417'>MONDO:0005417</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at WITHDRAWAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at WITHDRAWAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F037</code></td>
+<td>Brolucizumab may treat wet macular degeneration (via VEGFA)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL3707357'>CHEMBL:CHEMBL3707357</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000112715'>ENSEMBL:ENSG00000112715</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005417'>MONDO:0005417</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F038</code></td>
+<td>Pegaptanib Octasodium may treat age-related macular degeneration (via VEGFA)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL2108752'>CHEMBL:CHEMBL2108752</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000112715'>ENSEMBL:ENSG00000112715</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005150'>MONDO:0005150</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_3.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_3.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F039</code></td>
+<td>Sotorasib may treat non-small cell lung carcinoma (via KRAS)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4535757'>CHEMBL:CHEMBL4535757</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000133703'>ENSEMBL:ENSG00000133703</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at APPROVAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F040</code></td>
+<td>Adagrasib may treat non-small cell lung carcinoma (via KRAS)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL4594350'>CHEMBL:CHEMBL4594350</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000133703'>ENSEMBL:ENSG00000133703</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005233'>MONDO:0005233</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at APPROVAL.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at APPROVAL.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>F041</code></td>
+<td>Salirasib may treat lung cancer (via KRAS)<div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL23293'>CHEMBL:CHEMBL23293</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000133703'>ENSEMBL:ENSG00000133703</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008903'>MONDO:0008903</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_2.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_2.</li></ul></td>
+<td class="src">Open Targets release 26.09<br><span class="muted">asserted 2026-12-24<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>I001</code></td>
+<td>Ruxolitinib may treat chronic lymphocytic leukemia (via JAK2)<span class='fiction'>fictional internal result</span><div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1789941'>CHEMBL:CHEMBL1789941</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004948'>MONDO:0004948</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>E4-label-moved</span> MONDO:0004948 is current but is now called &#x27;B-cell chronic lymphocytic leukemia&#x27;, not &#x27;chronic lymphocytic leukemia&#x27;.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li><li><span class='chk'>S1-was-overdue</span> Was last confirmed 2807 days ago, past the 183-day window, so this pass was overdue. Being overdue is not evidence of a problem.</li></ul></td>
+<td class="src">Assay report AR-2019-114 (fictional)<br><span class="muted">asserted 2019-04-18<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>I002</code></td>
+<td>Ruxolitinib may treat lipid metabolism disorder (via JAK2)<span class='fiction'>fictional internal result</span><div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1789941'>CHEMBL:CHEMBL1789941</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005170'>MONDO:0005170</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>E4-label-moved</span> MONDO:0005170 is current but is now called &#x27;myeloid neoplasm&#x27;, not &#x27;lipid metabolism disorder&#x27;.</li><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li><li><span class='chk'>S1-was-overdue</span> Was last confirmed 2243 days ago, past the 183-day window, so this pass was overdue. Being overdue is not evidence of a problem.</li></ul></td>
+<td class="src">Assay report AR-2020-233 (fictional)<br><span class="muted">asserted 2020-11-02<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>I003</code></td>
+<td>Trastuzumab may treat breast cancer (via ERBB2)<span class='fiction'>fictional internal result</span><div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201585'>CHEMBL:CHEMBL1201585</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000141736'>ENSEMBL:ENSG00000141736</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007254'>MONDO:0007254</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Open Targets records this pair at PHASE_4.</p>
+<ul class="notes"><li><span class='chk'>C1-public-support</span> Open Targets records this pair at PHASE_4.</li><li><span class='chk'>S1-was-overdue</span> Was last confirmed 2116 days ago, past the 183-day window, so this pass was overdue. Being overdue is not evidence of a problem.</li></ul></td>
+<td class="src">Internal screen IS-2021-07 (fictional)<br><span class="muted">asserted 2021-03-09<br>
+last confirmed 2026-12-24</span></td>
+</tr><tr class="confirmed">
+<td><code>I004</code></td>
+<td>Trastuzumab may treat chronic lymphocytic leukemia (via JAK2)<span class='fiction'>fictional internal result</span><div class="ids"><a href='https://platform.opentargets.org/drug/CHEMBL1201585'>CHEMBL:CHEMBL1201585</a><span class='st current'>current</span> <a href='https://platform.opentargets.org/target/ENSG00000096968'>ENSEMBL:ENSG00000096968</a><span class='st current'>current</span> <a href='https://www.ebi.ac.uk/ols4/ontologies/mondo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0004948'>MONDO:0004948</a><span class='st current'>current</span></div></td>
+<td><span class="state confirmed">confirmed</span>
+<p class="reason">Every identifier resolved and is current.</p>
+<ul class="notes"><li><span class='chk'>E4-label-moved</span> MONDO:0004948 is current but is now called &#x27;B-cell chronic lymphocytic leukemia&#x27;, not &#x27;chronic lymphocytic leukemia&#x27;.</li><li><span class='chk'>C2-no-public-counterpart</span> No public counterpart in Open Targets. This says nothing either way about whether the claim holds.</li><li><span class='chk'>S1-was-overdue</span> Was last confirmed 2044 days ago, past the 183-day window, so this pass was overdue. Being overdue is not evidence of a problem.</li></ul></td>
+<td class="src">Programme review PR-2021-02 (fictional)<br><span class="muted">asserted 2021-05-20<br>
+last confirmed 2026-12-24</span></td>
+</tr>
+</tbody>
+</table>
+</main>
+<footer class="wrap">Generated by
+<a href="https://github.com/sarala/kgcheck">kgcheck</a>. Public data from Open
+Targets (CC0) and EBI OLS. Rows marked fictional describe no real experiment.</footer>
+</body>
+</html>

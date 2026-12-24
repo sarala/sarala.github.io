@@ -128,3 +128,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   dl.flag div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Code, for identifiers and query snippets. */
+code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+pre { margin: 18px 0; padding: 16px 18px; border-radius: 8px; background: #f7f9fb;
+      border: 1px solid var(--rule); overflow-x: auto; }
+pre code { font-size: .82rem; line-height: 1.5; white-space: pre; }
+
+/* The state of a claim, in the project sheet. */
+.sheet li .state { display: block; font-size: .78rem; margin-top: 3px; font-weight: 600; }
+.sheet li .state.doubt { color: var(--bad, #b3261e); }
+.sheet li .state.ok { color: #1f6f43; }

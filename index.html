@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarala Wimalaratne: open tools for open science</title>
-<meta name="description" content="Open tools for open science by Sarala Wimalaratne, starting with RefCheck, which finds retracted and unverifiable references in scholarly papers.">
+<meta name="description" content="Open tools for open science by Sarala Wimalaratne: RefCheck finds retracted and unverifiable references in scholarly papers, and kgcheck finds knowledge graph claims that have stopped being true.">
 <link rel="canonical" href="https://sarala.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sarala.github.io/">
@@ -60,6 +60,31 @@
         <li class="warn">Pentz E. CrossRef: a collaborative linking network. 2001.<span class="note">The DOI given here belongs to a different article</span></li>
       </ol>
       <figcaption>From <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> (Heibi and Peroni, CC BY), shortened. Its authors study retracted articles, so they cite this one on purpose.</figcaption>
+    </figure>
+    </div>
+    <div class="wrap project">
+      <div>
+        <h2>kgcheck</h2>
+        <p class="tagline">Finds the claims in a knowledge graph that quietly stopped being true.</p>
+        <p>A research graph is built once and then grows. kgcheck is the pass that keeps checking: whether every identifier still means what it meant, whether public evidence still agrees, and what was resting on a claim when it broke.</p>
+        <dl class="stats">
+          <div><dt>claims checked</dt><dd>47</dd></div>
+          <div><dt>evidence problems found</dt><dd>12</dd></div>
+          <div><dt>retired disease terms available</dt><dd>2,500</dd></div>
+        </dl>
+        <p class="small muted">Checked against live public registries. None of the findings were planted.</p>
+        <div class="actions"><a class="btn" href="kgcheck/index.html#video">Watch the video</a><a href="kgcheck/index.html">How it works</a><a href="kgcheck/sample-report.html">Sample report</a></div>
+        <p class="ask small muted">It re-checks itself every Monday, so the history is real. <a href="kgcheck/index.html">See how</a></p>
+      </div>
+    <figure class="sheet">
+      <h3>Claims</h3>
+      <ol>
+        <li>Ruxolitinib may treat primary myelofibrosis, via JAK2<span class="state ok">Confirmed &middot; every identifier current</span></li>
+        <li class="bad">Ruxolitinib may treat <s>infiltrating ductal carcinoma</s><span class="note">EFO:0000184 was retired with nothing to point to. It still reads correctly.</span></li>
+        <li class="warn">Ruxolitinib may treat chronic lymphocytic leukemia<span class="note">EFO:0000095 merged into MONDO:0004948. Two claims rest on this one.</span></li>
+        <li>Trastuzumab may treat breast cancer, via ERBB2<span class="state ok">Confirmed &middot; Open Targets records this pair at Phase IV</span></li>
+      </ol>
+      <figcaption>From the demo graph, shortened. Public claims come from <a href="https://platform.opentargets.org/">Open Targets</a> (CC0); the identifier verdicts come from <a href="https://www.ebi.ac.uk/ols4/">EBI OLS</a>.</figcaption>
     </figure>
     </div>
   </section>
