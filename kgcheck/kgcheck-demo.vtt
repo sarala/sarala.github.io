@@ -1,41 +1,37 @@
 WEBVTT
 
-1
-00:00:00.000 --> 00:00:03.200
-A knowledge graph of research claims is built once, and then it grows.
+00:00:00.000 --> 00:00:07.380
+A knowledge graph of research claims is built once, and then it grows. What nobody checks is whether the claims already in it still hold.
 
-2
-00:00:03.200 --> 00:00:08.400
-kgcheck is the pass that keeps checking it against public registries.
+00:00:07.830 --> 00:00:11.350
+kgcheck is the other half. It is the pass that keeps checking.
 
-3
-00:00:08.400 --> 00:00:13.600
-Two identifiers were both used for chronic lymphocytic leukemia. Both now
-resolve to the same term, so the graph counted one disease twice.
+00:00:11.800 --> 00:00:23.180
+Claims come in from three kinds of source: public evidence, a company's own results, and ideas proposed by a model. Each one keeps its provenance — who said it, when, and when it was last confirmed.
 
-4
-00:00:13.600 --> 00:00:18.600
-When a claim goes into doubt, everything resting on it is listed with it.
+00:00:23.630 --> 00:00:30.290
+Then every claim is grounded. Is the identifier still current? Does public evidence agree? Do the company's own experiments agree?
 
-5
-00:00:18.600 --> 00:00:21.600
-The report: 47 claims, dated June 2021, checked today.
+00:00:30.740 --> 00:00:40.920
+Here is what it found. This graph was assembled from the current release of Open Targets, a public resource built from 61 sources. The identifiers came from that release unchanged.
 
-6
-00:00:21.600 --> 00:00:26.600
-This drug identifier has been merged into its parent molecule. Open Targets
-still records the pair, and the check was overdue by 2,003 days.
+00:00:41.370 --> 00:00:51.800
+Orphanet:79211, combined hyperlipidemia, was retired with nothing to point to. It reads perfectly well. It resolves to nothing. And Open Targets is still carrying it.
 
-7
-00:00:26.600 --> 00:00:31.800
-Every identifier carries its status, and links to the public record behind it.
+00:00:52.250 --> 00:01:00.170
+A disease identifier for pyoderma gangrenosum now resolves somewhere else, and four drug identifiers have merged into their parent molecules.
 
-8
-00:00:31.800 --> 00:00:36.600
-Nothing here is a claim about biology. "In doubt" means something underneath
-a claim has moved, not that the claim is false.
+00:01:00.620 --> 00:01:11.530
+Seven of 47 claims went into doubt. But across all 762 disease identifiers these ten targets touch, only three were not current. That denominator belongs beside the finding.
 
-9
-00:00:36.600 --> 00:00:41.600
-A pass runs every Monday against the live registries, so the history is real
-rather than simulated.
+00:01:11.980 --> 00:01:15.210
+Every row in the report links to the public record it came from.
+
+00:01:15.660 --> 00:01:21.610
+The state, the reason behind it, and the evidence sit together, so a reader can check any of it, and disagree.
+
+00:01:22.060 --> 00:01:28.190
+In doubt does not mean false. It means something underneath a claim moved, and a person decides what to do about it.
+
+00:01:28.640 --> 00:01:32.220
+Nothing is ever deleted, and the pass runs again every Monday.

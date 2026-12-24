@@ -33,10 +33,17 @@
     <div class="wrap split">
       <h2>Watch a pass</h2>
       <div class="demo">
-        <video controls playsinline preload="none" width="1280" height="720" poster="demo-poster.jpg" aria-label="kgcheck demo: the findings page and then the report, scrolled through."><source src="kgcheck-demo.mp4" type="video/mp4"><track kind="captions" src="kgcheck-demo.vtt" srclang="en" label="English" default></video>
-        <p>Forty seconds, from the findings to the report they came from. Play it full screen to read the detail.</p>
-        <p class="small muted">Silent, with captions. <a href="sample-report.html">Read the report it shows</a>.</p>
+        <video controls playsinline preload="none" width="1280" height="720" poster="demo-poster.jpg" aria-label="kgcheck demo: a narrated walkthrough of how the pass works, what it found, and the report behind it."><source src="kgcheck-demo.mp4" type="video/mp4"><track kind="captions" src="kgcheck-demo.vtt" srclang="en" label="English" default></video>
+        <p>Ninety seconds, narrated: what the pass does, what it found, and the report behind it. Play it full screen to read the detail.</p>
+        <p class="small muted">Narrated, with captions. <a href="sample-report.html">Read the report it shows</a>.</p>
       </div>
+    </div>
+  </section>
+  <section id="architecture">
+    <div class="wrap">
+      <h2>The whole thing in one picture</h2>
+      <p style="margin-top:18px">Facts come in from three kinds of source and keep their provenance. A pass grounds each one against public registries and gives it a state and a reason. Then the pass runs again.</p>
+      <figure style="margin:20px 0 0"><img src="architecture.svg" alt="Four stages. One, what goes in: public evidence from Open Targets, a company's internal results, and model proposals. Two, the graph, where every fact carries who said it, when, when it was last confirmed, what it rests on and its state, stored as RDF in Oxigraph with one named graph per pass. Three, the pass, with three kinds of grounding: entity grounding asks whether the identifier is still current and works on every fact; external claim grounding asks whether public evidence agrees and only works where there is overlap; internal claim grounding asks whether the company's own experiments agree. It asks EBI's Ontology Lookup Service, Open Targets and ChEMBL live, and age alone never changes a state. Four, what comes out: each fact gets a state and a reason, and what rested on it, with nothing ever deleted. The pass runs again every Monday." style="width:100%;height:auto;border:1px solid var(--rule);border-radius:6px"></figure>
     </div>
   </section>
   <section>
@@ -53,15 +60,16 @@
   <section id="findings">
     <div class="wrap">
       <h2>What it found</h2>
-      <p style="margin-top:18px">Run against a demo graph of 47 claims across ten drug targets, dated June 2021 and checked today. Every finding below came from a live registry. None were planted.</p>
+      <p style="margin-top:18px">Run against a demo graph of 47 claims across ten drug targets, assembled from Open Targets release 26.09 and checked against the live registries. Every identifier below came from that release unchanged. Nothing was planted.</p>
       <ul class="results">
-        <li><strong>An identifier that resolves to nothing</strong><p><code>EFO:0000184</code>, “infiltrating ductal carcinoma”, was retired with nothing to point to. It reads perfectly well, names a real kind of breast cancer, and resolves to nothing at all. This is the failure that is invisible from the outside.</p></li>
-        <li><strong>One disease counted twice</strong><p><code>EFO:0000095</code> and <code>EFO:0000169</code> were both used for chronic lymphocytic leukemia. Both now resolve to <code>MONDO:0004948</code>. Three claims in the graph collapse into one once the identifiers are resolved, which only shows if something resolves them.</p></li>
-        <li><strong>Drug identifiers merged into their parents</strong><p>Four claims cite salt forms that have since merged: <code>CHEMBL4297866</code> (abivertinib maleate) is now <code>CHEMBL4297865</code>, and three others like it. Not planted; found by running the pass.</p></li>
-        <li><strong>An obsolete term inside a public source</strong><p>The graph cites <code>Orphanet:79211</code>, “Combined hyperlipidemia”, because Open Targets does. The term is obsolete with no replacement. A public source carrying a retired identifier is exactly the case that gets inherited silently.</p></li>
-        <li><strong>Conclusions resting on a doubted claim</strong><p>Two claims rest on one that went into doubt, so both became questionable with it. The count that matters is not “one claim broke” but “one claim broke, and here is what stood on it”.</p></li>
+        <li><strong>An identifier that resolves to nothing</strong><p><code>Orphanet:79211</code>, &ldquo;combined hyperlipidemia&rdquo;, was retired with nothing to point to. It reads perfectly well, names a real condition, and resolves to nothing at all. The graph cites it because Open Targets does. This is the failure that is invisible from the outside, and it gets inherited silently.</p></li>
+        <li><strong>A disease identifier merged into another</strong><p><code>EFO:0006835</code>, &ldquo;pyoderma gangrenosum&rdquo;, now resolves to <code>MONDO:0018824</code>. It sits in the release&rsquo;s own mapped field, not in some neglected corner of it.</p></li>
+        <li><strong>Drug identifiers merged into their parents</strong><p>Four claims cite salt forms that have since merged: <code>CHEMBL4297866</code> (abivertinib maleate) is now <code>CHEMBL4297865</code>, and three others like it.</p></li>
+        <li><strong>Conclusions resting on a doubted claim</strong><p>Two results rest on claims that went into doubt this pass, so both became questionable with them. The count that matters is not &ldquo;a claim broke&rdquo; but &ldquo;a claim broke, and here is what stood on it&rdquo;.</p></li>
+        <li><strong>A check that found nothing</strong><p>The duplicate check found no duplicates in this sample. It is reported as a zero rather than quietly dropped, because a check that only ever appears when it fires is not a check.</p></li>
       </ul>
-      <p class="small muted" style="margin:8px 0 0">Of 47 claims: 36 confirmed, 11 in doubt, from 12 evidence problems. <a href="sample-report.html">The full report</a> links every identifier to its public record.</p>
+      <p class="small muted" style="margin:8px 0 0">Of 47 claims: 40 confirmed, 7 in doubt, from 7 evidence problems. <a href="sample-report.html">The full report</a> links every identifier to its public record.</p>
+      <p class="small muted" style="margin:10px 0 0">How common is this? Across all 762 distinct disease identifiers these ten targets touch, 759 were current. The demo graph is a sample extended to include all three that were not, so the pass has something to show. The denominator belongs beside the finding.</p>
     </div>
   </section>
   <section>
@@ -71,12 +79,12 @@
       </div>
       <div>
         <dl class="flag">
-          <div><dt>Claim</dt><dd>Ruxolitinib may treat chronic lymphocytic leukemia, via JAK2</dd></div>
-          <div><dt>Source</dt><dd>A fictional internal assay report, dated April 2019</dd></div>
-          <div><dt>Finding</dt><dd><code>EFO:0000095</code> has been merged into <code>MONDO:0004948</code></dd></div>
+          <div><dt>Claim</dt><dd>Ongericimab may treat combined hyperlipidemia, via PCSK9</dd></div>
+          <div><dt>Source</dt><dd>Open Targets release 26.09</dd></div>
+          <div><dt>Finding</dt><dd><code>Orphanet:79211</code> was retired with nothing to point to</dd></div>
           <div><dt>Reported by</dt><dd>EBI&rsquo;s Ontology Lookup Service</dd></div>
-          <div><dt>Evidence</dt><dd><a href="https://www.ebi.ac.uk/ols4/ontologies/efo/classes/http%253A%252F%252Fwww.ebi.ac.uk%252Fefo%252FEFO_0000095">The retired term at EBI</a></dd></div>
-          <div><dt>State</dt><dd>In doubt, with two claims resting on it</dd></div>
+          <div><dt>Evidence</dt><dd><a href="https://www.ebi.ac.uk/ols4/ontologies/ordo/classes/http%253A%252F%252Fwww.orpha.net%252FORDO%252FOrphanet_79211">The retired term at EBI</a></dd></div>
+          <div><dt>State</dt><dd>In doubt, with a result resting on it</dd></div>
         </dl>
         <p style="margin-top:22px">The claim may well still hold. Nothing here says the drug does not work. What changed is that the identifier it was filed under has been retired, so anything built on it is now resting on a name that no longer resolves. “In doubt” means something underneath a claim moved, and a person decides what to do about it.</p>
       </div>
@@ -146,7 +154,7 @@
         <ul class="plain">
           <li>Public data comes from <a href="https://platform.opentargets.org/">Open Targets</a> (CC0, release 26.09) and <a href="https://www.ebi.ac.uk/ols4/">EBI OLS</a>. Every row links back to its record.</li>
           <li>Four claims in the demo graph are <strong>fictional</strong> internal research results, marked as such wherever they appear. They describe no real experiment. A private graph cannot be demonstrated with public data, because the point of proprietary findings is that no public source holds them.</li>
-          <li>The demo graph is dated June 2021 and uses identifiers that were current then. The staleness it shows is real; the single pass is not yet a history.</li>
+          <li>The demo graph is a sample of one release, extended to include every flagged row, so it shows what the pass does with a problem rather than how often problems occur. The single pass is not yet a history.</li>
         </ul>
         <div class="actions"><a href="https://github.com/sarala/kgcheck/tree/main/docs/decisions">Design decisions</a><a href="https://github.com/sarala/kgcheck/blob/main/docs/SPEC.md">Design</a><a href="https://github.com/sarala/kgcheck">Source code</a></div>
       </div>
