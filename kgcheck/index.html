@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kgcheck: keep a knowledge graph honest</title>
+<meta name="description" content="kgcheck grounds a biomedical knowledge graph against public sources: whether each identifier is still current, whether public evidence agrees, and when each claim was last confirmed.">
+<link rel="canonical" href="https://sarala.github.io/kgcheck/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarala.github.io/kgcheck/">
+<meta property="og:title" content="kgcheck: keep a knowledge graph honest">
+<meta property="og:description" content="Finds the claims in a knowledge graph that have quietly stopped being true.">
+<meta property="og:image" content="https://sarala.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Sarala Wimalaratne</a>
+    <div><a href="index.html" aria-current="page">kgcheck</a><a href="https://github.com/sarala">GitHub</a></div>
+  </nav>
+  <div class="wrap title">
+    <h1>kgcheck</h1>
+    <p class="lead">A knowledge graph of research claims is built once and then grows. kgcheck is the other half: the pass that keeps checking. It asks whether every identifier still means what it meant, whether public evidence still agrees, and when each claim was last confirmed.</p>
+    <div class="actions"><a class="btn" href="#video">Watch the video</a><a href="#findings">What it found</a><a href="sample-report.html">Sample report</a><a href="https://github.com/sarala/kgcheck">Code on GitHub</a></div>
+  </div>
+</header>
+<main id="main">
+  <section id="video">
+    <div class="wrap split">
+      <h2>Watch a pass</h2>
+      <div class="demo">
+        <video controls playsinline preload="none" width="1280" height="720" poster="demo-poster.jpg" aria-label="kgcheck demo: the findings page and then the report, scrolled through."><source src="kgcheck-demo.mp4" type="video/mp4"><track kind="captions" src="kgcheck-demo.vtt" srclang="en" label="English" default></video>
+        <p>Forty seconds, from the findings to the report they came from. Play it full screen to read the detail.</p>
+        <p class="small muted">Silent, with captions. <a href="sample-report.html">Read the report it shows</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>The problem</h2>
+      </div>
+      <div>
+        <p>A graph that only grows looks more valuable every month while quietly filling with claims that were true when they went in. Nothing in a typical pipeline notices when a disease identifier is retired, when two identifiers turn out to name the same disease, or when a conclusion is resting on a claim that no longer holds.</p>
+        <p>Deciding whether a claim is <em>true</em> needs a laboratory. Deciding whether it is still <em>traceable</em> is a data question, and that is the one kgcheck answers. Nothing on this page is a claim about biology.</p>
+      </div>
+    </div>
+  </section>
+  <section id="findings">
+    <div class="wrap">
+      <h2>What it found</h2>
+      <p style="margin-top:18px">Run against a demo graph of 47 claims across ten drug targets, dated June 2021 and checked today. Every finding below came from a live registry. None were planted.</p>
+      <ul class="results">
+        <li><strong>An identifier that resolves to nothing</strong><p><code>EFO:0000184</code>, “infiltrating ductal carcinoma”, was retired with nothing to point to. It reads perfectly well, names a real kind of breast cancer, and resolves to nothing at all. This is the failure that is invisible from the outside.</p></li>
+        <li><strong>One disease counted twice</strong><p><code>EFO:0000095</code> and <code>EFO:0000169</code> were both used for chronic lymphocytic leukemia. Both now resolve to <code>MONDO:0004948</code>. Three claims in the graph collapse into one once the identifiers are resolved, which only shows if something resolves them.</p></li>
+        <li><strong>Drug identifiers merged into their parents</strong><p>Four claims cite salt forms that have since merged: <code>CHEMBL4297866</code> (abivertinib maleate) is now <code>CHEMBL4297865</code>, and three others like it. Not planted; found by running the pass.</p></li>
+        <li><strong>An obsolete term inside a public source</strong><p>The graph cites <code>Orphanet:79211</code>, “Combined hyperlipidemia”, because Open Targets does. The term is obsolete with no replacement. A public source carrying a retired identifier is exactly the case that gets inherited silently.</p></li>
+        <li><strong>Conclusions resting on a doubted claim</strong><p>Two claims rest on one that went into doubt, so both became questionable with it. The count that matters is not “one claim broke” but “one claim broke, and here is what stood on it”.</p></li>
+      </ul>
+      <p class="small muted" style="margin:8px 0 0">Of 47 claims: 36 confirmed, 11 in doubt, from 12 evidence problems. <a href="sample-report.html">The full report</a> links every identifier to its public record.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>One finding, up close</h2>
+      </div>
+      <div>
+        <dl class="flag">
+          <div><dt>Claim</dt><dd>Ruxolitinib may treat chronic lymphocytic leukemia, via JAK2</dd></div>
+          <div><dt>Source</dt><dd>A fictional internal assay report, dated April 2019</dd></div>
+          <div><dt>Finding</dt><dd><code>EFO:0000095</code> has been merged into <code>MONDO:0004948</code></dd></div>
+          <div><dt>Reported by</dt><dd>EBI&rsquo;s Ontology Lookup Service</dd></div>
+          <div><dt>Evidence</dt><dd><a href="https://www.ebi.ac.uk/ols4/ontologies/efo/classes/http%253A%252F%252Fwww.ebi.ac.uk%252Fefo%252FEFO_0000095">The retired term at EBI</a></dd></div>
+          <div><dt>State</dt><dd>In doubt, with two claims resting on it</dd></div>
+        </dl>
+        <p style="margin-top:22px">The claim may well still hold. Nothing here says the drug does not work. What changed is that the identifier it was filed under has been retired, so anything built on it is now resting on a name that no longer resolves. “In doubt” means something underneath a claim moved, and a person decides what to do about it.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Resolve every identifier</h3>Each gene, drug and disease is looked up in EBI&rsquo;s Ontology Lookup Service and Open Targets. The answer is one of four: current, merged, retired with nothing to point to, or absent.</li>
+        <li><h3>Ask whether anything public agrees</h3>Open Targets is checked for the drug, gene and disease together. Silence is recorded as silence: an absent public counterpart is not evidence against a claim.</li>
+        <li><h3>Resolve, then look for duplicates</h3>Two claims that are the same thing under two identifiers only show up once the identifiers are resolved.</li>
+        <li><h3>Follow what rests on it</h3>When a claim goes into doubt, everything inferred through it is listed with it.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Three kinds of grounding</h2>
+      </div>
+      <div>
+        <p>Public sources cannot validate everything in a private graph, and a tool that implies otherwise will not survive scrutiny. Three different things are being checked, and only one of them always works.</p>
+        <ul class="plain">
+          <li><strong>Entity grounding.</strong> Is the identifier current, and does it mean what the outside world means? Works for every claim, including proprietary ones. Says nothing about whether the claim is true.</li>
+          <li><strong>External claim grounding.</strong> Does public evidence agree? Only possible where a claim overlaps public knowledge.</li>
+          <li><strong>Internal claim grounding.</strong> Did the owner&rsquo;s own work confirm or refute it? The strongest evidence a private graph holds, and the only source of negative results, which are almost never published.</li>
+        </ul>
+        <p>For an organisation&rsquo;s most valuable findings, the outside world can confirm the vocabulary but not the finding. A result the public world could confirm would not be proprietary.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>How it&rsquo;s stored</h2>
+      </div>
+      <div>
+        <p>The claims are about single statements, so provenance sits on the statement rather than on the dataset. Each claim is a resource of its own carrying its source and dates, and <strong>each validation pass writes its verdicts into a named graph of its own</strong>. “The graph as it stood in October” is a query rather than a reconstruction.</p>
+        <p>The store is embedded Oxigraph: a file, no server, nothing to pay for. It exports as TriG and loads into any SPARQL 1.1 store. The cascade is a property path:</p>
+        <pre><code>SELECT ?doubted ?dependent WHERE {
+  GRAPH ?pass { ?doubted kgc:state kgc:in_doubt }
+  ?dependent kgc:dependsOn+ ?doubted .
+}</code></pre>
+        <p class="small muted">That answers reachability but not the path itself, which is the real cost of choosing RDF over a labelled property graph here. The reasoning is written up as a design decision in the repository.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>It keeps checking itself</h2>
+      </div>
+      <div>
+        <p>A single pass is a snapshot, and a snapshot cannot demonstrate a tool whose whole argument is that checking has to be continuous. So the repository runs a pass against the live registries every Monday and commits the result with its date.</p>
+        <p>The history is therefore real rather than simulated. If a disease identifier is retired three months from now, the report notices by itself and the commit log shows it happening.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>What&rsquo;s behind it</h2>
+      </div>
+      <div>
+        <p>kgcheck is a Python command-line tool with no server and no running costs. The scheduled pass runs on GitHub Actions and the report is a static page. Claude Code wrote the code. I set the direction and the constraints, and decided what the tool is allowed to claim.</p>
+        <ul class="plain">
+          <li>Public data comes from <a href="https://platform.opentargets.org/">Open Targets</a> (CC0, release 26.09) and <a href="https://www.ebi.ac.uk/ols4/">EBI OLS</a>. Every row links back to its record.</li>
+          <li>Four claims in the demo graph are <strong>fictional</strong> internal research results, marked as such wherever they appear. They describe no real experiment. A private graph cannot be demonstrated with public data, because the point of proprietary findings is that no public source holds them.</li>
+          <li>The demo graph is dated June 2021 and uses identifiers that were current then. The staleness it shows is real; the single pass is not yet a history.</li>
+        </ul>
+        <div class="actions"><a href="https://github.com/sarala/kgcheck/tree/main/docs/decisions">Design decisions</a><a href="https://github.com/sarala/kgcheck/blob/main/docs/SPEC.md">Design</a><a href="https://github.com/sarala/kgcheck">Source code</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="../index.html">Sarala Wimalaratne</a><a href="https://github.com/sarala">github.com/sarala</a></div></footer>
+</body>
+</html>

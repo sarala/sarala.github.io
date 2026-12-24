@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+A knowledge graph of research claims is built once, and then it grows.
+
+2
+00:00:03.200 --> 00:00:08.400
+kgcheck is the pass that keeps checking it against public registries.
+
+3
+00:00:08.400 --> 00:00:13.600
+Two identifiers were both used for chronic lymphocytic leukemia. Both now
+resolve to the same term, so the graph counted one disease twice.
+
+4
+00:00:13.600 --> 00:00:18.600
+When a claim goes into doubt, everything resting on it is listed with it.
+
+5
+00:00:18.600 --> 00:00:21.600
+The report: 47 claims, dated June 2021, checked today.
+
+6
+00:00:21.600 --> 00:00:26.600
+This drug identifier has been merged into its parent molecule. Open Targets
+still records the pair, and the check was overdue by 2,003 days.
+
+7
+00:00:26.600 --> 00:00:31.800
+Every identifier carries its status, and links to the public record behind it.
+
+8
+00:00:31.800 --> 00:00:36.600
+Nothing here is a claim about biology. "In doubt" means something underneath
+a claim has moved, not that the claim is false.
+
+9
+00:00:36.600 --> 00:00:41.600
+A pass runs every Monday against the live registries, so the history is real
+rather than simulated.
